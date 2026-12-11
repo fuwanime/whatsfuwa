@@ -20,6 +20,8 @@ const (
 	maxChats       = 80
 	maxMessages    = 500
 	maxMessageText = 1200
+	maxStatuses    = 100
+	statusLifetime = 24 * time.Hour
 )
 
 type DeliveryStatus uint8
@@ -74,17 +76,35 @@ type OutboxMessage struct {
 	LastError string       `json:"last_error,omitempty"`
 }
 
+// Status is a 24-hour WhatsApp status post. It is kept separate from normal
+// chats so status@broadcast never pollutes the conversation list.
+type Status struct {
+	ID         string    `json:"id"`
+	Sender     string    `json:"sender"`
+	SenderName string    `json:"sender_name,omitempty"`
+	Text       string    `json:"text,omitempty"`
+	Timestamp  time.Time `json:"timestamp"`
+	ExpiresAt  time.Time `json:"expires_at"`
+	Viewed     bool      `json:"viewed,omitempty"`
+	MediaType  string    `json:"media_type,omitempty"`
+	MediaMIME  string    `json:"media_mime,omitempty"`
+	MediaPath  string    `json:"media_path,omitempty"`
+	RawMessage []byte    `json:"raw_message,omitempty"`
+}
+
 type chatFile struct {
-	Version int             `json:"version"`
-	Chats   []Chat          `json:"chats"`
-	Outbox  []OutboxMessage `json:"outbox,omitempty"`
+	Version  int             `json:"version"`
+	Chats    []Chat          `json:"chats"`
+	Outbox   []OutboxMessage `json:"outbox,omitempty"`
+	Statuses []Status        `json:"statuses,omitempty"`
 }
 
 type ChatStore struct {
-	mu     sync.RWMutex
-	path   string
-	chats  map[string]*Chat
-	outbox []OutboxMessage
+	mu       sync.RWMutex
+	path     string
+	chats    map[string]*Chat
+	outbox   []OutboxMessage
+	statuses []Status
 }
 
 func OpenChatStore(path string) (*ChatStore, error) {
@@ -102,6 +122,8 @@ func OpenChatStore(path string) (*ChatStore, error) {
 		return nil, err
 	}
 	store.outbox = append([]OutboxMessage(nil), saved.Outbox...)
+	store.statuses = append([]Status(nil), saved.Statuses...)
+	store.pruneStatusesLocked(time.Now())
 	for _, chat := range saved.Chats {
 		copyChat := chat
 		normalizeChatMessages(&copyChat)
@@ -434,6 +456,107 @@ func (s *ChatStore) Find(query string) []Chat {
 	return filtered
 }
 
+func (s *ChatStore) AddStatus(status Status) error {
+	if status.ID == "" || status.Sender == "" {
+		return fmt.Errorf("status tidak valid")
+	}
+	if status.Timestamp.IsZero() {
+		status.Timestamp = time.Now()
+	}
+	if status.ExpiresAt.IsZero() {
+		status.ExpiresAt = status.Timestamp.Add(statusLifetime)
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for _, existing := range s.statuses {
+		if existing.ID == status.ID && existing.Sender == status.Sender {
+			return nil
+		}
+	}
+	previous := append([]Status(nil), s.statuses...)
+	s.statuses = append(s.statuses, status)
+	s.pruneStatusesLocked(time.Now())
+	if err := s.saveLocked(); err != nil {
+		s.statuses = previous
+		return err
+	}
+	return nil
+}
+
+func (s *ChatStore) Statuses() []Status {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	now := time.Now()
+	result := make([]Status, 0, len(s.statuses))
+	for _, status := range s.statuses {
+		if status.ExpiresAt.After(now) {
+			result = append(result, status)
+		}
+	}
+	sort.Slice(result, func(i, j int) bool {
+		if result[i].Timestamp.Equal(result[j].Timestamp) {
+			return result[i].ID < result[j].ID
+		}
+		return result[i].Timestamp.After(result[j].Timestamp)
+	})
+	return result
+}
+
+func (s *ChatStore) MarkStatusViewed(id string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for index := range s.statuses {
+		if s.statuses[index].ID != id || s.statuses[index].Viewed {
+			continue
+		}
+		s.statuses[index].Viewed = true
+		if err := s.saveLocked(); err != nil {
+			s.statuses[index].Viewed = false
+			return err
+		}
+		return nil
+	}
+	return nil
+}
+
+func (s *ChatStore) SetStatusMediaPath(sender, id, path, mimeType string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for index := range s.statuses {
+		status := &s.statuses[index]
+		if status.ID != id || status.Sender != sender {
+			continue
+		}
+		oldPath, oldMIME := status.MediaPath, status.MediaMIME
+		status.MediaPath, status.MediaMIME = path, mimeType
+		if err := s.saveLocked(); err != nil {
+			status.MediaPath, status.MediaMIME = oldPath, oldMIME
+			return err
+		}
+		return nil
+	}
+	return fmt.Errorf("status tidak ditemukan")
+}
+
+func (s *ChatStore) pruneStatusesLocked(now time.Time) {
+	kept := s.statuses[:0]
+	for _, status := range s.statuses {
+		if status.ExpiresAt.After(now) {
+			kept = append(kept, status)
+		}
+	}
+	s.statuses = kept
+	sort.Slice(s.statuses, func(i, j int) bool {
+		if s.statuses[i].Timestamp.Equal(s.statuses[j].Timestamp) {
+			return s.statuses[i].ID < s.statuses[j].ID
+		}
+		return s.statuses[i].Timestamp.After(s.statuses[j].Timestamp)
+	})
+	if len(s.statuses) > maxStatuses {
+		s.statuses = s.statuses[:maxStatuses]
+	}
+}
+
 func (s *ChatStore) Save() error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -444,7 +567,11 @@ func (s *ChatStore) saveLocked() error {
 	if err := os.MkdirAll(filepath.Dir(s.path), 0o700); err != nil {
 		return err
 	}
-	file := chatFile{Version: 2, Chats: make([]Chat, 0, len(s.chats)), Outbox: append([]OutboxMessage(nil), s.outbox...)}
+	s.pruneStatusesLocked(time.Now())
+	file := chatFile{
+		Version: 3, Chats: make([]Chat, 0, len(s.chats)),
+		Outbox: append([]OutboxMessage(nil), s.outbox...), Statuses: append([]Status(nil), s.statuses...),
+	}
 	sort.Slice(file.Outbox, func(i, j int) bool {
 		if file.Outbox[i].CreatedAt.Equal(file.Outbox[j].CreatedAt) {
 			return file.Outbox[i].ID < file.Outbox[j].ID

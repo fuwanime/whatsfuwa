@@ -37,3 +37,17 @@ func TestQRChannelTerminalStates(t *testing.T) {
 		})
 	}
 }
+
+func TestWaitForQRLoginForwardsDesktopCode(t *testing.T) {
+	channel := make(chan whatsmeow.QRChannelItem, 2)
+	channel <- whatsmeow.QRChannelItem{Event: "code", Code: "desktop-qr-payload"}
+	channel <- whatsmeow.QRChannelItem{Event: "success"}
+	close(channel)
+	var got string
+	if err := waitForQRLoginCode(channel, io.Discard, func(code string) { got = code }); err != nil {
+		t.Fatal(err)
+	}
+	if got != "desktop-qr-payload" {
+		t.Fatalf("desktop QR payload = %q", got)
+	}
+}

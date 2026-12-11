@@ -4,24 +4,35 @@
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey)](#instalasi)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**Chat WhatsApp yang ringan, langsung dari terminal.**
+**Chat WhatsApp ringan dalam aplikasi desktop, dengan TUI sebagai fallback.**
 
-WhatsFuwa adalah klien WhatsApp satu akun berbasis Go dan [`whatsmeow`](https://github.com/tulir/whatsmeow). Antarmukanya berupa TUI full-screen dengan daftar chat, panel percakapan, dan kolom pesan—tanpa browser, Chromium, atau Node.js.
+WhatsFuwa adalah klien WhatsApp satu akun berbasis Go dan [`whatsmeow`](https://github.com/tulir/whatsmeow). Versi desktop memakai Wails dan WebView bawaan sistem dengan tampilan tiga panel ala WhatsApp Desktop; versi TUI memakai Bubble Tea. Keduanya berbagi sesi, cache, dan backend Go yang sama.
 
-> **Status: MVP untuk pemakaian pribadi.** Mendukung chat teks, lampiran, riwayat on-demand, reaksi, read receipt, dan outbox offline. Preview gambar tersedia melalui Kitty graphics protocol dan Sixel pada terminal yang kompatibel.
+> **Status: MVP untuk pemakaian pribadi.** Desktop menyediakan pairing QR, chat teks, reply, lampiran, riwayat on-demand, read receipt, foto/stiker inline, kirim stiker WebP, tab Status 24 jam, dan outbox offline. Paket `.deb` dan installer Windows `.exe` dapat dibangun dari folder `desktop/`; TUI tetap tersedia untuk pengguna terminal.
 
 ## Fitur utama
 
 - **Tetap terhubung:** pairing QR, sesi login tersimpan, dan reconnect otomatis.
 - **Percakapan lengkap:** kirim/baca teks, reply, edit/hapus/reaction, unread counter, serta delivery/read receipt.
-- **Media:** unduh media masuk, kirim lampiran hingga 64 MiB, dan preview gambar dengan Kitty atau Sixel.
+- **Media langsung terlihat:** foto dan stiker dimuat otomatis saat masuk viewport lalu di-cache privat; video bisa diputar tanpa membuka aplikasi eksternal.
+- **Stiker dua arah:** stiker masuk tampil transparan, dan file WebP hingga 1 MiB / 512×512 dapat dikirim dari composer.
+- **Status 24 jam:** tab khusus untuk melihat status kontak dan membagikan teks, foto, atau video. Status diterima saat aplikasi online, disimpan maksimal 100 item, dan dipangkas otomatis setelah kedaluwarsa.
 - **Riwayat on-demand:** minta 50 pesan lama dari ponsel tanpa mengunduh arsip penuh saat login.
 - **Produktif di terminal:** seleksi pesan, reply/copy, keyboard dan mouse, serta pencarian judul/JID.
 - **Outbox offline:** antrean teks tersimpan dengan ID stabil dan retry manual yang konservatif.
 
 ## Instalasi
 
-### Prasyarat
+### Desktop — Linux dan Windows (disarankan)
+
+Hasil build tersimpan di `dist/` pada checkout ini:
+
+- **Linux:** `sudo apt install ./dist/whatsfuwa.deb`, lalu buka **WhatsFuwa** dari menu aplikasi.
+- **Windows:** jalankan `dist/whatsfuwa-amd64-installer.exe`. Installer bersifat per-user dan akan menyiapkan WebView2 bila diperlukan.
+
+Petunjuk build dan dependensi desktop ada di [`desktop/README.md`](desktop/README.md).
+
+### Prasyarat TUI
 
 - Go **1.26 atau lebih baru**. Dengan `GOTOOLCHAIN=auto`, Go dapat mengunduh toolchain yang diminta oleh `go.mod`.
 - `git` untuk installer dan perintah `whatsfuwa update`.
@@ -80,10 +91,10 @@ Binary tersimpan di `GOBIN`, atau `$(go env GOPATH)/bin` jika `GOBIN` tidak diat
 
 ## Login pertama kali
 
-1. Jalankan `whatsfuwa`.
+1. Jalankan `whatsfuwa` atau buka **WhatsFuwa** dari menu aplikasi.
 2. Di ponsel, buka **WhatsApp → Perangkat tertaut → Tautkan perangkat**.
-3. Pindai QR yang muncul di terminal.
-4. Setelah pairing berhasil, TUI WhatsFuwa akan terbuka.
+3. Pindai QR yang muncul di jendela desktop atau terminal.
+4. Setelah pairing berhasil, daftar chat WhatsFuwa akan terbuka.
 
 Peluncuran berikutnya memakai sesi tersimpan selama perangkat masih tertaut. Jika QR kedaluwarsa sebelum dipindai, jalankan kembali aplikasi untuk memulai pairing baru.
 
@@ -297,11 +308,11 @@ go vet ./...
 
 ## Catatan arsitektur
 
-- Go menghasilkan executable native dan tidak memerlukan Node.js.
-- SQLite pure-Go menyimpan sesi tanpa memerlukan C compiler.
-- Bubble Tea menangani input keyboard dan mouse di terminal.
+- `Session` Go bersama mengelola database sesi, cache chat, reconnect, dan lifecycle TUI/desktop.
+- TUI memakai Bubble Tea dan SQLite pure-Go tanpa memerlukan C compiler.
+- Desktop memakai Wails v3 dan WebView bawaan sistem; Node.js hanya diperlukan saat membangun frontend, bukan diinstal sebagai runtime terpisah.
+- Tidak ada browser penuh yang dibundel. Windows memakai WebView2; Linux memakai GTK4 + WebKitGTK 6.0.
 - `whatsmeow` dipilih untuk scope satu akun yang lebih sederhana; HyperMeow tidak digunakan pada MVP ini.
-- Tidak ada Chromium, Selenium, atau browser penuh.
 
 ## Roadmap
 

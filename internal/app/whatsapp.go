@@ -44,6 +44,16 @@ func NewWhatsAppClient(device *store.Device, logger waLog.Logger, chatStore *Cha
 }
 
 func (w *WhatsAppClient) Connect(ctx context.Context) error {
+	return w.connect(ctx, nil)
+}
+
+// ConnectWithQR pairs through a GUI while preserving the terminal Connect flow.
+// The callback receives the raw QR payload, not a terminal-specific rendering.
+func (w *WhatsAppClient) ConnectWithQR(ctx context.Context, onQR func(string)) error {
+	return w.connect(ctx, onQR)
+}
+
+func (w *WhatsAppClient) connect(ctx context.Context, onQR func(string)) error {
 	if w.Client.Store.ID == nil {
 		qrChan, err := w.Client.GetQRChannel(ctx)
 		if err != nil {
@@ -53,8 +63,10 @@ func (w *WhatsAppClient) Connect(ctx context.Context) error {
 			return fmt.Errorf("menghubungkan WhatsApp: %w", err)
 		}
 
-		fmt.Println("\nWhatsFuwa: scan QR ini lewat WhatsApp > Perangkat tertaut > Tautkan perangkat.")
-		return waitForQRLogin(qrChan, os.Stdout)
+		if onQR == nil {
+			fmt.Println("\nWhatsFuwa: scan QR ini lewat WhatsApp > Perangkat tertaut > Tautkan perangkat.")
+		}
+		return waitForQRLoginCode(qrChan, os.Stdout, onQR)
 	}
 
 	if err := w.Client.ConnectContext(ctx); err != nil {
@@ -65,11 +77,19 @@ func (w *WhatsAppClient) Connect(ctx context.Context) error {
 }
 
 func waitForQRLogin(qrChan <-chan whatsmeow.QRChannelItem, output io.Writer) error {
+	return waitForQRLoginCode(qrChan, output, nil)
+}
+
+func waitForQRLoginCode(qrChan <-chan whatsmeow.QRChannelItem, output io.Writer, onCode func(string)) error {
 	succeeded := false
 	for evt := range qrChan {
 		switch evt.Event {
 		case "code":
-			qrterminal.GenerateHalfBlock(evt.Code, qrterminal.L, output)
+			if onCode != nil {
+				onCode(evt.Code)
+			} else {
+				qrterminal.GenerateHalfBlock(evt.Code, qrterminal.L, output)
+			}
 		case "success":
 			succeeded = true
 			fmt.Fprintln(output, "\nLogin berhasil. WhatsFuwa tersambung.")
@@ -244,6 +264,12 @@ func (w *WhatsAppClient) handleEvent(raw any) {
 		}
 	case *events.Message:
 		if evt.Message == nil {
+			return
+		}
+		if evt.Info.Chat == types.StatusBroadcastJID {
+			if status, ok := statusFromEvent(evt); ok {
+				w.logCacheError(w.store.AddStatus(status))
+			}
 			return
 		}
 		if reaction := evt.Message.GetReactionMessage(); reaction != nil {

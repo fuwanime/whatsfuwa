@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=WhatsFuwa
+GenericName=WhatsApp Desktop Client
+Comment=WhatsApp ringan di desktop
+Exec=/usr/bin/env WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 /usr/local/bin/whatsfuwa %u
+Terminal=false
+Icon=whatsfuwa
+Categories=Network;InstantMessaging;
+Keywords=WhatsApp;Chat;Messaging;
+StartupNotify=true
+StartupWMClass=whatsfuwa

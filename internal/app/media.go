@@ -108,6 +108,64 @@ func downloadMedia(ctx context.Context, store *ChatStore, message ChatMessage, d
 	return path, nil
 }
 
+func (w *WhatsAppClient) DownloadStatusMedia(ctx context.Context, status Status) (string, error) {
+	if status.MediaPath != "" {
+		if info, err := os.Stat(status.MediaPath); err == nil && info.Mode().IsRegular() {
+			return status.MediaPath, nil
+		}
+	}
+	if !w.Client.IsConnected() {
+		return "", fmt.Errorf("WhatsFuwa belum terhubung ke WhatsApp")
+	}
+	return downloadStatusMedia(ctx, w.store, status, w.Client.Download)
+}
+
+func downloadStatusMedia(ctx context.Context, store *ChatStore, status Status, download mediaDownloader) (string, error) {
+	if status.MediaPath != "" {
+		if info, err := os.Stat(status.MediaPath); err == nil && info.Mode().IsRegular() {
+			return status.MediaPath, nil
+		}
+	}
+	if len(status.RawMessage) == 0 {
+		return "", fmt.Errorf("metadata media status tidak tersedia")
+	}
+	if download == nil {
+		return "", fmt.Errorf("pengunduh media tidak tersedia")
+	}
+	var raw waE2E.Message
+	if err := proto.Unmarshal(status.RawMessage, &raw); err != nil {
+		return "", fmt.Errorf("membaca metadata status: %w", err)
+	}
+	downloadable, _, mimeType := mediaContent(&raw)
+	if downloadable == nil {
+		return "", fmt.Errorf("status ini tidak memiliki media yang dapat diunduh")
+	}
+	data, err := download(ctx, downloadable)
+	if err != nil {
+		return "", err
+	}
+	if int64(len(data)) > maxMediaBytes {
+		return "", fmt.Errorf("media terlalu besar; batas %d MiB", maxMediaBytes>>20)
+	}
+	mediaDir := filepath.Join(filepath.Dir(store.path), "media")
+	if err := os.MkdirAll(mediaDir, 0o700); err != nil {
+		return "", err
+	}
+	path := filepath.Join(mediaDir, mediaFilename("status\x00"+status.Sender, status.ID, mimeType))
+	tmp := path + ".tmp"
+	if err := os.WriteFile(tmp, data, 0o600); err != nil {
+		return "", err
+	}
+	if err := os.Rename(tmp, path); err != nil {
+		_ = os.Remove(tmp)
+		return "", err
+	}
+	if err := store.SetStatusMediaPath(status.Sender, status.ID, path, mimeType); err != nil {
+		return path, fmt.Errorf("media status terunduh, tetapi gagal menyimpan metadata: %w", err)
+	}
+	return path, nil
+}
+
 func mediaFilename(chatJID, messageID, mimeType string) string {
 	digest := sha256.Sum256([]byte(chatJID + "\x00" + messageID))
 	return hex.EncodeToString(digest[:8]) + mediaExtension(mimeType)

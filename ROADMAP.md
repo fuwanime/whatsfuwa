@@ -49,6 +49,30 @@ Dokumen ini mencatat gap produk hasil audit commit `609d53f`. Status berlaku unt
 - Deteksi protokol berbasis environment dan dapat dioverride. Dukungan terminal tetap perlu diverifikasi pada perangkat pengguna.
 - Riwayat memakai pesan acuan lokal dan dibatasi 500 pesan per chat agar cache tidak tumbuh tanpa batas.
 
+## Milestone 1.5 — Desktop GUI
+
+- [x] Shell Wails tiga panel dengan pairing QR, chat, reply, attachment picker, preview gambar, riwayat, dan outbox.
+- [x] Backend `Session` dibagi dengan TUI; tidak ada implementasi WhatsApp kedua.
+- [x] Build production frontend, regression test service, paket `.deb`, dan installer NSIS `.exe` per-user.
+- [x] Smoke test binary Linux di Xvfb menggunakan data sementara.
+- [x] Redesign desktop ke Material 3 Expressive: token warna/tipe/shape, navigasi adaptif, motion, dan pairing recovery.
+- [ ] Pairing akun nyata dan uji installer pada Windows nyata.
+
+## Milestone 1.6 — Media langsung, stiker, dan Status
+
+- [x] Foto dan stiker dimuat lazy saat masuk viewport, di-cache privat, dan bisa dibuka tanpa langkah unduh manual.
+- [x] Video diputar langsung di dialog media dengan batas payload 32 MiB; file lebih besar tetap memakai opener eksternal.
+- [x] Kirim stiker memakai `StickerMessage` WebP tervalidasi (1 MiB, maksimal 512×512) dan menerima stiker masuk sebagai media inline.
+- [x] Status dipisahkan dari daftar chat, disimpan maksimal 100 item, dipangkas setelah 24 jam, dan dapat ditandai sudah dilihat.
+- [x] Posting status teks/foto/video ke `status@broadcast` dan viewer status dengan navigasi antar-post.
+- [ ] Verifikasi live status dan stiker dengan akun WhatsApp nyata; status lama sebelum aplikasi online belum di-backfill.
+
+### Batasan Milestone 1.6
+
+- Status hanya ditangkap saat aplikasi online. Protokol WhatsApp tidak menyediakan URL media publik; foto/video tetap diunduh dan didekripsi on-demand sebelum ditampilkan.
+- File status dan stiker memakai cache yang sama dengan lampiran chat, dengan permission `0600` di direktori data `0700`.
+- Stiker tidak dikonversi dari gambar biasa; UI menerima WebP yang sudah sesuai batas WhatsApp.
+
 ## Milestone 2 — Medium impact
 
 - [ ] **8. Notifikasi pesan baru** — unread badge, terminal bell, lalu desktop notification opsional.
@@ -66,7 +90,7 @@ Dokumen ini mencatat gap produk hasil audit commit `609d53f`. Status berlaku unt
 
 - [ ] **18. Organisasi chat** — pin, mute, archive, block; mulai lokal lalu sinkronkan.
 - [ ] **19. Aksesibilitas dan personalisasi** — layout sempit/plain mode, label nonwarna, tema, keybinding, bahasa, dan format tanggal.
-- [ ] **20. Permukaan WhatsApp lanjutan** — group admin, poll, lokasi, kartu kontak, presence/typing, multi-akun, avatar, status, channels, call log, pairing kode nomor, link preview, dan rich formatting. Pilih satu alur per release; jangan membangun semuanya sekaligus.
+- [ ] **20. Permukaan WhatsApp lanjutan** — group admin, poll, lokasi, kartu kontak, presence/typing, multi-akun, avatar, channels, call log, pairing kode nomor, link preview, dan rich formatting. Pilih satu alur per release; jangan membangun semuanya sekaligus.
 
 ## Urutan eksekusi
 

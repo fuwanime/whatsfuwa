@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1512">
+  <link rel="stylesheet" href="/style.css">
+  <title>WhatsFuwa</title>
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.7a8.3 8.3 0 0 1-8.3 8.3H5.4L3 22l1.1-4.8a8.3 8.3 0 1 1 16.4-5.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></symbol>
+      <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8.4A7 7 0 0 1 19.3 10M4.7 14A7 7 0 0 0 17.9 15.6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+      <symbol id="i-attach" viewBox="0 0 24 24"><path d="m20.5 11.5-8.7 8.7a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m21.5 2.5-9 19-2.2-8.3L2 11l19.5-8.5Z"/><path d="M10.3 13.2 21.5 2.5"/></symbol>
+      <symbol id="i-status" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3.2"/><path d="M12 8.5v7M8.5 12h7"/></symbol>
+      <symbol id="i-sticker" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8l-6 6H6a2 2 0 0 1-2-2Z"/><path d="M20 14h-4a2 2 0 0 0-2 2v4"/><path d="M8.5 10.5h.01M15.5 10.5h.01M9 14.5c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+      <symbol id="i-reply" viewBox="0 0 24 24"><path d="m9 17-5-5 5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="8.5" cy="9" r="1.5"/><path d="m5 18 5.5-5.5 3 3L17 12l2 2"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5M9 13h6M9 17h4"/></symbol>
+      <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 2 1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app-shell" id="app">
+    <nav class="rail" aria-label="Navigasi utama">
+      <div class="rail-brand" aria-label="WhatsFuwa"><span>W</span><i></i></div>
+      <div class="rail-main">
+        <button class="rail-action rail-create" id="new-chat-button" type="button" aria-label="Mulai chat baru" title="Chat baru">
+          <span class="rail-fab"><svg class="icon"><use href="#i-plus"></use></svg></span>
+          <span class="rail-label">Baru</span>
+        </button>
+        <button class="rail-action active" id="chats-destination" type="button" aria-label="Daftar chat">
+          <span class="rail-indicator"><svg class="icon"><use href="#i-chat"></use></svg></span>
+          <span class="rail-label">Chat</span>
+        </button>
+        <button class="rail-action" id="status-destination" type="button" aria-label="Buka status">
+          <span class="rail-indicator"><svg class="icon"><use href="#i-status"></use></svg><span class="rail-badge" id="status-unread" hidden></span></span>
+          <span class="rail-label">Status</span>
+        </button>
+        <button class="rail-action" id="outbox-button" type="button" aria-label="Buka outbox offline">
+          <span class="rail-indicator"><svg class="icon"><use href="#i-sync"></use></svg></span>
+          <span class="rail-label">Outbox</span>
+        </button>
+      </div>
+      <div class="rail-foot">
+        <span class="connection-dot" id="connection-dot" aria-hidden="true"></span>
+        <span class="rail-label connection-copy" id="connection-label">Menyiapkan</span>
+      </div>
+    </nav>
+
+    <aside class="sidebar" aria-label="Daftar chat">
+      <header class="sidebar-header">
+        <div class="sidebar-heading">
+          <p class="eyebrow">RUANG PESAN</p>
+          <h1>WhatsFuwa</h1>
+        </div>
+        <span class="status-pill" id="status-text">Menyiapkan WhatsApp…</span>
+      </header>
+
+      <label class="search-field">
+        <svg class="icon"><use href="#i-search"></use></svg>
+        <span class="sr-only">Cari chat</span>
+        <input id="chat-search" type="search" placeholder="Cari chat" autocomplete="off">
+        <kbd>Ctrl K</kbd>
+      </label>
+
+      <div class="list-meta">
+        <span>Semua percakapan</span>
+        <span class="count-pill" id="chat-count">0</span>
+      </div>
+      <div class="chat-list" id="chat-list" role="list"></div>
+      <div class="list-empty" id="chat-list-empty" hidden>Belum ada chat yang cocok.</div>
+    </aside>
+
+    <main class="conversation">
+      <header class="conversation-header" id="conversation-header" hidden>
+        <button class="icon-button back-button" id="back-button" type="button" aria-label="Kembali ke daftar chat"><svg class="icon"><use href="#i-back"></use></svg></button>
+        <div class="avatar conversation-avatar" id="conversation-avatar" aria-hidden="true">?</div>
+        <div class="conversation-heading">
+          <h2 id="conversation-title"></h2>
+          <p id="conversation-subtitle"></p>
+        </div>
+        <button class="tonal-button" id="history-button" type="button" title="Minta 50 pesan sebelum pesan tertua">
+          <svg class="icon"><use href="#i-history"></use></svg><span>Riwayat</span>
+        </button>
+      </header>
+
+      <section class="empty-state" id="empty-state">
+        <div class="empty-art" aria-hidden="true">
+          <span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span>
+          <div class="empty-mark"><svg class="icon"><use href="#i-chat"></use></svg><i></i></div>
+        </div>
+        <p class="eyebrow">WHATSAPP, DENGAN RASA BARU</p>
+        <h2>Ngobrol tanpa ribet.</h2>
+        <p class="empty-copy">Pilih percakapan di kiri, atau mulai obrolan baru. Pesan tetap tersimpan di perangkat ini dan bisa dibaca saat offline.</p>
+        <div class="empty-actions">
+          <button class="filled-button" id="empty-new-chat" type="button"><svg class="icon"><use href="#i-plus"></use></svg>Mulai chat</button>
+          <span class="shortcut-hint"><svg class="icon"><use href="#i-search"></use></svg>Ctrl K untuk mencari</span>
+        </div>
+      </section>
+
+      <div class="message-list" id="message-list" aria-label="Pesan" aria-live="polite" hidden></div>
+
+      <section class="reply-bar" id="reply-bar" hidden>
+        <div class="reply-mark"><svg class="icon"><use href="#i-reply"></use></svg></div>
+        <div class="reply-copy">
+          <strong id="reply-sender">Membalas</strong>
+          <p id="reply-preview"></p>
+        </div>
+        <button class="icon-button" id="cancel-reply" type="button" aria-label="Batal membalas"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </section>
+
+      <form class="composer" id="composer" hidden>
+        <button class="composer-attach" id="attachment-button" type="button" aria-label="Kirim lampiran" title="Lampiran"><svg class="icon"><use href="#i-attach"></use></svg></button>
+        <button class="composer-attach sticker-button" id="sticker-button" type="button" aria-label="Kirim stiker WebP" title="Stiker"><svg class="icon"><use href="#i-sticker"></use></svg></button>
+        <label class="composer-input">
+          <span class="sr-only">Tulis pesan</span>
+          <textarea id="message-input" rows="1" placeholder="Tulis sesuatu…" maxlength="1200"></textarea>
+        </label>
+        <button class="send-button" id="send-button" type="submit" aria-label="Kirim pesan" title="Kirim"><svg class="icon"><use href="#i-send"></use></svg></button>
+      </form>
+    </main>
+
+    <section class="status-page" id="status-page" aria-labelledby="status-heading" hidden>
+      <header class="status-page-header">
+        <div>
+          <p class="eyebrow">HANYA 24 JAM</p>
+          <h1 id="status-heading">Status</h1>
+        </div>
+        <div class="status-page-actions">
+          <button class="icon-button" id="status-refresh" type="button" aria-label="Muat ulang status" title="Muat ulang"><svg class="icon"><use href="#i-sync"></use></svg></button>
+          <button class="filled-button" id="status-create" type="button"><svg class="icon"><use href="#i-status"></use></svg>Buat status</button>
+        </div>
+      </header>
+      <div class="status-scroll">
+        <section class="status-hero" aria-label="Status saya">
+          <div class="status-orbit" aria-hidden="true"><span></span></div>
+          <div class="status-hero-copy">
+            <p class="eyebrow">BAGIKAN MOMEN</p>
+            <h2>Hari ini, dari kamu.</h2>
+            <p>Status hilang otomatis setelah 24 jam. Balasan masuk ke chat pribadi.</p>
+          </div>
+          <button class="tonal-button" id="status-hero-create" type="button"><svg class="icon"><use href="#i-plus"></use></svg>Tulis status</button>
+        </section>
+        <div class="status-section-title"><span>Update terbaru</span><span class="count-pill" id="status-count">0</span></div>
+        <div class="status-list" id="status-list" role="list"></div>
+        <div class="status-empty" id="status-empty">
+          <div class="status-empty-art"><svg class="icon"><use href="#i-status"></use></svg></div>
+          <h3>Belum ada status baru</h3>
+          <p>Status dari kontak akan muncul di sini saat diterima. Kamu juga bisa membagikan foto, video, atau teks.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="pairing-overlay" id="pairing-overlay">
+    <div class="pairing-ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+    <section class="pairing-card" aria-labelledby="pairing-title">
+      <div class="pairing-brand"><span>W</span><i><svg class="icon"><use href="#i-sparkle"></use></svg></i></div>
+      <p class="eyebrow">WHATSAPP DESKTOP · MATERIAL YOU</p>
+      <h2 id="pairing-title">Hubungkan WhatsApp</h2>
+      <p class="pairing-detail" id="pairing-detail">Menyiapkan kode QR…</p>
+      <button class="filled-button pairing-action" id="pair-again" type="button" hidden><svg class="icon"><use href="#i-sync"></use></svg>Pairing ulang</button>
+      <div class="pairing-stage">
+        <div class="qr-frame"><img id="pairing-qr" class="pairing-qr" alt="QR pairing WhatsApp" hidden></div>
+      </div>
+      <ol class="pairing-steps">
+        <li><span>1</span><p>Buka WhatsApp di ponsel.</p></li>
+        <li><span>2</span><p>Pilih <strong>Perangkat tertaut</strong>.</p></li>
+        <li><span>3</span><p>Tautkan perangkat, lalu pindai QR.</p></li>
+      </ol>
+      <p class="privacy-chip"><svg class="icon"><use href="#i-lock"></use></svg>Sesi dan chat tetap di komputer ini.</p>
+    </section>
+  </div>
+
+  <dialog id="new-chat-dialog" class="app-dialog">
+    <form id="new-chat-form">
+      <header class="dialog-header">
+        <div class="dialog-icon"><svg class="icon"><use href="#i-chat"></use></svg></div>
+        <div class="dialog-title"><h2>Mulai percakapan</h2><p>Buka ruang pesan baru dengan nomor WhatsApp.</p></div>
+        <button class="icon-button" type="button" data-close="new-chat-dialog" aria-label="Tutup"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </header>
+      <label class="field"><span>Nomor dengan kode negara</span><input id="new-chat-phone" type="tel" placeholder="628123456789" required autocomplete="off"></label>
+      <label class="field"><span>Nama kontak <small>opsional</small></span><input id="new-chat-title" type="text" placeholder="Nama kontak" maxlength="80"></label>
+      <p class="field-help">Nomor tidak dikirim sebelum kamu menulis pesan.</p>
+      <div class="dialog-actions"><button class="text-button" type="button" data-close="new-chat-dialog">Batal</button><button class="filled-button" type="submit">Buka chat</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="attachment-dialog" class="app-dialog">
+    <form id="attachment-form">
+      <header class="dialog-header">
+        <div class="dialog-icon"><svg class="icon"><use href="#i-attach"></use></svg></div>
+        <div class="dialog-title"><h2>Kirim lampiran</h2><p>Pilih file, lalu tambahkan caption bila perlu.</p></div>
+        <button class="icon-button" type="button" data-close="attachment-dialog" aria-label="Tutup"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </header>
+      <label class="field"><span>File</span><input id="attachment-path" type="text" placeholder="Pilih file dari komputer" required readonly></label>
+      <button class="outlined-button choose-file" id="choose-attachment" type="button"><svg class="icon"><use href="#i-file"></use></svg>Pilih file…</button>
+      <label class="field"><span>Caption <small>opsional</small></span><textarea id="attachment-caption" rows="3" maxlength="1200" placeholder="Tambahkan konteks untuk file ini…"></textarea></label>
+      <p class="field-help">Maksimum 64 MiB. Lampiran memerlukan koneksi aktif.</p>
+      <div class="dialog-actions"><button class="text-button" type="button" data-close="attachment-dialog">Batal</button><button class="filled-button" id="send-attachment" type="submit">Kirim</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="outbox-dialog" class="app-dialog wide-dialog">
+    <header class="dialog-header">
+      <div class="dialog-icon"><svg class="icon"><use href="#i-sync"></use></svg></div>
+      <div class="dialog-title"><h2>Outbox offline</h2><p>Pesan teks yang menunggu koneksi kembali.</p></div>
+      <button class="icon-button" type="button" data-close="outbox-dialog" aria-label="Tutup"><svg class="icon"><use href="#i-close"></use></svg></button>
+    </header>
+    <div id="outbox-list" class="outbox-list"></div>
+    <div class="dialog-actions"><button class="filled-button" id="retry-outbox" type="button"><svg class="icon"><use href="#i-send"></use></svg>Kirim sekarang</button></div>
+  </dialog>
+
+  <dialog id="status-composer-dialog" class="app-dialog status-composer-dialog">
+    <header class="dialog-header">
+      <div class="dialog-icon"><svg class="icon"><use href="#i-status"></use></svg></div>
+      <div class="dialog-title"><h2>Buat status</h2><p>Bagikan teks, foto, atau video selama 24 jam.</p></div>
+      <button class="icon-button" type="button" data-close="status-composer-dialog" aria-label="Tutup"><svg class="icon"><use href="#i-close"></use></svg></button>
+    </header>
+    <label class="field"><span>Teks atau caption <small>opsional untuk media</small></span><textarea id="status-caption" rows="4" maxlength="700" placeholder="Apa yang sedang terjadi?"></textarea></label>
+    <label class="field"><span>Foto atau video <small>opsional</small></span><input id="status-media-path" type="text" placeholder="Belum ada media dipilih" readonly></label>
+    <button class="outlined-button choose-file" id="choose-status-media" type="button"><svg class="icon"><use href="#i-video"></use></svg>Pilih foto / video…</button>
+    <p class="field-help">Posting media memerlukan koneksi aktif. Maksimum 64 MiB.</p>
+    <div class="dialog-actions status-composer-actions">
+      <button class="text-button" id="status-send-text" type="button">Bagikan teks</button>
+      <button class="filled-button" id="status-send-media" type="button" disabled>Bagikan media</button>
+    </div>
+  </dialog>
+
+  <dialog id="status-viewer-dialog" class="status-viewer-dialog">
+    <div class="status-progress" id="status-progress" aria-hidden="true"></div>
+    <header class="status-viewer-header">
+      <div class="avatar status-viewer-avatar" id="status-viewer-avatar" aria-hidden="true">?</div>
+      <div class="status-viewer-heading"><h2 id="status-viewer-name">Status</h2><p id="status-viewer-time">—</p></div>
+      <button class="icon-button" id="status-viewer-close" type="button" aria-label="Tutup status"><svg class="icon"><use href="#i-close"></use></svg></button>
+    </header>
+    <div class="status-viewer-body">
+      <div class="status-viewer-media" id="status-viewer-media" hidden>
+        <img id="status-viewer-image" alt="Status WhatsApp" hidden>
+        <video id="status-viewer-video" controls playsinline hidden></video>
+        <audio id="status-viewer-audio" controls hidden></audio>
+        <span class="status-loading" id="status-loading">Memuat media…</span>
+      </div>
+      <p class="status-viewer-text" id="status-viewer-text"></p>
+    </div>
+    <footer class="status-viewer-footer">
+      <button class="outlined-button" id="status-prev" type="button"><svg class="icon"><use href="#i-back"></use></svg>Sebelumnya</button>
+      <span id="status-position">0 / 0</span>
+      <button class="filled-button" id="status-next" type="button">Berikutnya<svg class="icon status-next-icon"><use href="#i-back"></use></svg></button>
+    </footer>
+  </dialog>
+
+  <dialog id="media-dialog" class="media-dialog">
+    <header class="dialog-header">
+      <div class="dialog-icon"><svg class="icon"><use href="#i-image"></use></svg></div>
+      <div class="dialog-title"><h2 id="media-title">Preview media</h2><p id="media-path" class="media-path">—</p></div>
+      <button class="icon-button" type="button" data-close="media-dialog" aria-label="Tutup"><svg class="icon"><use href="#i-close"></use></svg></button>
+    </header>
+    <img id="media-preview" alt="Preview gambar WhatsApp">
+    <video id="media-video" controls playsinline hidden></video>
+    <div class="dialog-actions"><button class="outlined-button" id="open-media" type="button"><svg class="icon"><use href="#i-open"></use></svg>Buka eksternal</button></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
