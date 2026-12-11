@@ -7,6 +7,7 @@ Aplikasi desktop WhatsApp ringan berbasis **Wails v3 + Go + TypeScript/JavaScrip
 - Pairing QR langsung di jendela aplikasi.
 - Daftar chat, pencarian, unread badge, dan status koneksi.
 - Pesan teks, reply, reaksi masuk, edit/hapus yang diterima, dan delivery/read receipt.
+- Foto profil kontak/grup tampil di daftar chat, header percakapan, dan Status; cache privat `0600`, refresh 6 jam, fallback inisial.
 - Lampiran melalui native file picker; foto dan stiker tampil otomatis di bubble saat terlihat, video diputar langsung di dialog media.
 - Kirim stiker WebP (maksimum 1 MiB, 512×512) dan terima stiker animasi/diam.
 - Tab Status 24 jam: daftar update kontak, viewer teks/foto/video, tanda sudah dilihat, dan composer untuk membagikan teks atau media.

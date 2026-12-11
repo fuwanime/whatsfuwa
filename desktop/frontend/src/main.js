@@ -38,7 +38,11 @@ let activeStatusIndex = 0;
 let statusViewerRequest = 0;
 const inlineMediaCache = new Map();
 const statusMediaCache = new Map();
+const avatarCache = new Map();
+const avatarPending = new Map();
 let inlineObserver = null;
+let chatAvatarObserver = null;
+const AVATAR_MISSING_TTL = 10 * 60 * 1000;
 
 function closeStatusView() {
   document.body.classList.remove("status-view");
@@ -75,11 +79,73 @@ function icon(name) {
 }
 
 function applyAvatar(element, title) {
+  element.classList.remove("has-image");
   element.textContent = initials(title);
   element.classList.remove("tone-1", "tone-2", "tone-3", "tone-4");
   const hash = Array.from(title || "").reduce((total, character) => (total * 31 + character.codePointAt(0)) >>> 0, 0);
   const tone = hash % 5;
   if (tone > 0) element.classList.add(`tone-${tone}`);
+}
+
+function applyAvatarImage(element, dataURL, title) {
+  const image = document.createElement("img");
+  image.src = dataURL;
+  image.alt = "";
+  image.decoding = "async";
+  element.replaceChildren(image);
+  element.classList.add("has-image");
+  element.setAttribute("aria-label", `Foto profil ${title}`);
+}
+
+function cachedAvatar(jid) {
+  const cached = avatarCache.get(jid);
+  if (!cached) return null;
+  if (cached.expiresAt && cached.expiresAt < Date.now()) {
+    avatarCache.delete(jid);
+    return null;
+  }
+  return cached.url;
+}
+
+function loadAvatar(element, jid, title) {
+  if (!element || !jid) return;
+  element.dataset.avatarJid = jid;
+  const cached = cachedAvatar(jid);
+  if (cached !== null) {
+    if (cached) applyAvatarImage(element, cached, title);
+    return;
+  }
+  let pending = avatarPending.get(jid);
+  if (!pending) {
+    pending = DesktopService.Avatar(jid)
+      .then((url) => {
+        if (url) avatarCache.set(jid, { url });
+        else avatarCache.set(jid, { url: "", expiresAt: Date.now() + AVATAR_MISSING_TTL });
+        return url || "";
+      })
+      .catch(() => {
+        avatarCache.set(jid, { url: "", expiresAt: Date.now() + AVATAR_MISSING_TTL });
+        return "";
+      })
+      .finally(() => avatarPending.delete(jid));
+    avatarPending.set(jid, pending);
+  }
+  pending.then((url) => {
+    if (!url || element.dataset.avatarJid !== jid) return;
+    applyAvatarImage(element, url, title);
+  });
+}
+
+function observeChatAvatars() {
+  if (chatAvatarObserver) chatAvatarObserver.disconnect();
+  chatAvatarObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      chatAvatarObserver.unobserve(entry.target);
+      loadAvatar(entry.target, entry.target.dataset.avatarJid, entry.target.dataset.avatarTitle);
+    }
+  }, { root: ui.chatList, rootMargin: "140px 0px" });
+  for (const avatar of ui.chatList.querySelectorAll(".avatar[data-avatar-jid]")) chatAvatarObserver.observe(avatar);
 }
 
 function formatTime(seconds) {
@@ -140,6 +206,7 @@ function renderStatusList() {
     const ring = createElement("div", `status-card-ring${unseen ? " unseen" : ""}`);
     const avatar = createElement("div", "avatar");
     applyAvatar(avatar, group.name);
+    loadAvatar(avatar, group.sender, group.name);
     ring.append(avatar);
     const copy = createElement("div", "status-card-copy");
     copy.append(createElement("strong", "", group.name), createElement("p", "", latest.text || mediaLabel(latest.mediaType)));
@@ -221,6 +288,8 @@ function renderChatList() {
     button.setAttribute("aria-label", `${chat.title}, ${chat.unread} pesan belum dibaca`);
     const avatar = createElement("div", "avatar");
     applyAvatar(avatar, chat.title);
+    avatar.dataset.avatarJid = chat.jid;
+    avatar.dataset.avatarTitle = chat.title;
     button.append(avatar);
     const copy = createElement("div", "chat-copy");
     const titleRow = createElement("div", "chat-title-row");
@@ -233,6 +302,7 @@ function renderChatList() {
     button.addEventListener("click", () => selectChat(chat.jid));
     ui.chatList.append(button);
   }
+  observeChatAvatars();
 }
 
 async function refreshChats() {
@@ -243,6 +313,7 @@ async function refreshChats() {
     if (selected) {
       ui.title.textContent = selected.title;
       applyAvatar(ui.avatar, selected.title);
+      loadAvatar(ui.avatar, selected.jid, selected.title);
     }
   } catch (error) {
     showToast(errorText(error), true);
@@ -269,6 +340,7 @@ async function selectChat(jid) {
   ui.composer.hidden = false;
   ui.title.textContent = chat?.title || jid;
   applyAvatar(ui.avatar, chat?.title || jid);
+  loadAvatar(ui.avatar, jid, chat?.title || jid);
   ui.subtitle.textContent = currentStatus.detail || jid;
   document.body.classList.add("chat-open");
   renderChatList();
@@ -568,6 +640,7 @@ async function renderStatusViewer() {
   if (!status) return;
   clearStatusViewerMedia();
   applyAvatar(ui.statusViewerAvatar, group.name);
+  loadAvatar(ui.statusViewerAvatar, group.sender, group.name);
   ui.statusViewerName.textContent = group.name;
   ui.statusViewerTime.textContent = `${formatStatusAge(status.timestamp)} · ${formatTime(status.timestamp)}`;
   ui.statusViewerText.textContent = statusDisplayText(status);
@@ -901,6 +974,18 @@ for (const dialog of document.querySelectorAll("dialog")) {
 Events.On("desktop:status", (event) => updateStatus(event.data));
 Events.On("chats:changed", scheduleRefresh);
 Events.On("statuses:changed", scheduleStatusRefresh);
+Events.On("avatars:changed", (event) => {
+  const jid = typeof event.data === "string" ? event.data : "";
+  if (jid) {
+    avatarCache.delete(jid);
+    avatarPending.delete(jid);
+  } else {
+    avatarCache.clear();
+    avatarPending.clear();
+  }
+  scheduleRefresh();
+  if (!ui.statusPage.hidden) loadStatuses(false);
+});
 ui.pairAgain.addEventListener("click", async () => {
   ui.pairAgain.disabled = true;
   showToast("Menghapus sesi lama dan menyiapkan QR baru…");

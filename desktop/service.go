@@ -16,10 +16,12 @@ import (
 	"time"
 
 	core "github.com/fuwanime/whatsfuwa/internal/app"
+	whatsmeow "github.com/polymorfa/hypermeow"
 	"github.com/polymorfa/hypermeow/types"
 	"github.com/polymorfa/hypermeow/types/events"
 	"github.com/skip2/go-qrcode"
 	"github.com/wailsapp/wails/v3/pkg/application"
+	"golang.org/x/sync/singleflight"
 )
 
 type DesktopStatus struct {
@@ -98,11 +100,13 @@ type DesktopMediaPreview struct {
 }
 
 type DesktopService struct {
-	mu      sync.RWMutex
-	app     *application.App
-	session *core.Session
-	cancel  context.CancelFunc
-	status  DesktopStatus
+	mu            sync.RWMutex
+	app           *application.App
+	session       *core.Session
+	avatars       *avatarStore
+	avatarFetches singleflight.Group
+	cancel        context.CancelFunc
+	status        DesktopStatus
 }
 
 func (s *DesktopService) Start(wailsApp *application.App) error {
@@ -123,9 +127,16 @@ func (s *DesktopService) Start(wailsApp *application.App) error {
 		s.setStatus(DesktopStatus{State: "error", Detail: err.Error()})
 		return err
 	}
+	avatars, err := openAvatarStore(dataDir)
+	if err != nil {
+		_ = session.Close()
+		s.setStatus(DesktopStatus{State: "error", Detail: err.Error()})
+		return err
+	}
 	ctx, cancel := context.WithCancel(context.Background())
 	s.mu.Lock()
 	s.session = session
+	s.avatars = avatars
 	s.cancel = cancel
 	s.status = DesktopStatus{State: "connecting", Detail: "Menghubungkan WhatsApp…", Paired: session.Client.Client.Store.ID != nil}
 	s.mu.Unlock()
@@ -235,6 +246,18 @@ func (s *DesktopService) handleEvent(event interface{}) {
 		s.emitChatsChanged()
 	case *events.HistorySync, *events.Receipt:
 		s.emitChatsChanged()
+	case *events.Picture:
+		s.mu.RLock()
+		avatars := s.avatars
+		app := s.app
+		s.mu.RUnlock()
+		jid := evt.JID.String()
+		if avatars != nil {
+			_ = avatars.invalidate(jid)
+		}
+		if app != nil {
+			app.Event.Emit("avatars:changed", jid)
+		}
 	}
 }
 
@@ -476,6 +499,36 @@ func (s *DesktopService) ChooseAttachment() (string, error) {
 		return "", fmt.Errorf("jendela belum siap")
 	}
 	return app.Dialog.OpenFile().SetTitle("Pilih lampiran").PromptForSingleSelection()
+}
+
+func (s *DesktopService) Avatar(jid string) (string, error) {
+	chatJID, err := parseDesktopChat(jid)
+	if err != nil {
+		return "", err
+	}
+	session, err := s.currentSession()
+	if err != nil {
+		return "", err
+	}
+	s.mu.RLock()
+	avatars := s.avatars
+	s.mu.RUnlock()
+	if avatars == nil {
+		return "", fmt.Errorf("cache avatar belum siap")
+	}
+	value, err, _ := s.avatarFetches.Do(chatJID.String(), func() (any, error) {
+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+		fetch := func(ctx context.Context, jid types.JID, existingID string) (*types.ProfilePictureInfo, error) {
+			return session.Client.Client.GetProfilePictureInfo(ctx, jid, &whatsmeow.GetProfilePictureParams{Preview: true, ExistingID: existingID})
+		}
+		return avatars.resolve(ctx, chatJID, fetch, downloadAvatar)
+	})
+	if err != nil {
+		return "", err
+	}
+	dataURL, _ := value.(string)
+	return dataURL, nil
 }
 
 func (s *DesktopService) Statuses() []DesktopStatusPost {

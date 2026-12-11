@@ -17,6 +17,7 @@ WhatsFuwa adalah klien WhatsApp satu akun berbasis Go dan [`HyperMeow`](https://
 - **Media langsung terlihat:** foto dan stiker dimuat otomatis saat masuk viewport lalu di-cache privat; video bisa diputar tanpa membuka aplikasi eksternal.
 - **Stiker dua arah:** stiker masuk tampil transparan, dan file WebP hingga 1 MiB / 512×512 dapat dikirim dari composer.
 - **Status 24 jam:** tab khusus untuk melihat status kontak dan membagikan teks, foto, atau video. Status diterima saat aplikasi online, disimpan maksimal 100 item, dan dipangkas otomatis setelah kedaluwarsa.
+- **Foto profil:** avatar kontak dan grup dimuat lazy dari WhatsApp, di-cache privat selama 6 jam, dan langsung diperbarui saat foto berubah. Jika tidak tersedia, UI memakai inisial.
 - **Riwayat on-demand:** minta 50 pesan lama dari ponsel tanpa mengunduh arsip penuh saat login.
 - **Produktif di terminal:** seleksi pesan, reply/copy, keyboard dan mouse, serta pencarian judul/JID.
 - **Outbox offline:** antrean teks tersimpan dengan ID stabil dan retry manual yang konservatif.

@@ -73,6 +73,14 @@ Dokumen ini mencatat gap produk hasil audit commit `609d53f`. Status berlaku unt
 - File status dan stiker memakai cache yang sama dengan lampiran chat, dengan permission `0600` di direktori data `0700`.
 - Stiker tidak dikonversi dari gambar biasa; UI menerima WebP yang sudah sesuai batas WhatsApp.
 
+## Milestone 1.7 — Foto profil
+
+- [x] Avatar kontak dan grup dimuat lazy lewat `GetProfilePictureInfo` dengan preview, bukan mengunduh semua foto saat login.
+- [x] Cache persisten `avatars.json` + file gambar privat `0600` di folder data `0700`, TTL 6 jam dan negative cache 1 jam.
+- [x] Event `Picture` menghapus cache lama dan memicu UI memuat avatar baru.
+- [x] Fallback inisial tetap dipakai saat foto tidak ada, disembunyikan, atau gagal dimuat.
+- [ ] Verifikasi live perubahan foto pada akun WhatsApp nyata.
+
 ## Milestone 2 — Medium impact
 
 - [ ] **8. Notifikasi pesan baru** — unread badge, terminal bell, lalu desktop notification opsional.

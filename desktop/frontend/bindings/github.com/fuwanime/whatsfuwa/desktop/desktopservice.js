@@ -15,6 +15,14 @@ import * as application$0 from "../../../wailsapp/wails/v3/pkg/application/model
 import * as $models from "./models.js";
 
 /**
+ * @param {string} jid
+ * @returns {$CancellablePromise<string>}
+ */
+export function Avatar(jid) {
+    return $Call.ByID(1181432900, jid);
+}
+
+/**
  * @returns {$CancellablePromise<$models.DesktopChat[]>}
  */
 export function Chats() {
