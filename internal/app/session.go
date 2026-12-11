@@ -56,6 +56,11 @@ func OpenSession(dataDir string, logger waLog.Logger) (*Session, error) {
 	container := sqlstore.NewWithDB(db, "sqlite3", nil)
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
+	if err := repairPartialSchemaUpgrades(ctx, db); err != nil {
+		db.Close()
+		container.Close()
+		return nil, fmt.Errorf("memperbaiki database sesi: %w", err)
+	}
 	if err := container.Upgrade(ctx); err != nil {
 		db.Close()
 		container.Close()

@@ -2,12 +2,14 @@ package app
 
 import (
 	"context"
+	"database/sql"
 	"os"
 	"path/filepath"
 	"testing"
 	"time"
 
 	"github.com/polymorfa/hypermeow/proto/waAdv"
+	"github.com/polymorfa/hypermeow/store/sqlstore"
 	"github.com/polymorfa/hypermeow/types"
 )
 
@@ -61,6 +63,52 @@ func TestResetDeviceReplacesLoggedOutStore(t *testing.T) {
 	fresh := session.Client.Client.Store
 	if fresh == old || fresh.Deleted || fresh.ID != nil {
 		t.Fatalf("logged-out device was not replaced: old=%p fresh=%p deleted=%v id=%v", old, fresh, fresh.Deleted, fresh.ID)
+	}
+}
+
+func TestOpenSessionRepairsPartiallyAppliedV19Migration(t *testing.T) {
+	dir := t.TempDir()
+	dbPath := filepath.Join(dir, "session.db")
+	db, err := sql.Open("sqlite", "file:"+filepath.ToSlash(dbPath)+"?_pragma=foreign_keys(1)&_pragma=journal_mode(WAL)")
+	if err != nil {
+		t.Fatal(err)
+	}
+	container := sqlstore.NewWithDB(db, "sqlite3", nil)
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	if err := container.Upgrade(ctx); err != nil {
+		cancel()
+		container.Close()
+		t.Fatal(err)
+	}
+	// Recreate the partial v18 -> v19 state left by SQLite when the version
+	// update fails after ALTER TABLE already committed.
+	for _, query := range []string{
+		"UPDATE whatsmeow_version SET version = 18, compat = 8",
+		"ALTER TABLE whatsmeow_device DROP COLUMN is_hosted",
+		"ALTER TABLE whatsmeow_event_buffer DROP COLUMN group_status",
+		"DROP TABLE whatsmeow_kyber_state",
+		"DROP TABLE whatsmeow_kyber_pre_keys",
+	} {
+		if _, err := db.ExecContext(ctx, query); err != nil {
+			cancel()
+			container.Close()
+			t.Fatalf("%s: %v", query, err)
+		}
+	}
+	container.Close()
+	cancel()
+
+	session, err := OpenSession(dir, nil)
+	if err != nil {
+		t.Fatalf("OpenSession on partially applied schema: %v", err)
+	}
+	defer session.Close()
+	var version int
+	if err := session.db.QueryRow("SELECT version FROM whatsmeow_version").Scan(&version); err != nil {
+		t.Fatal(err)
+	}
+	if version < 22 {
+		t.Fatalf("schema version after repair = %d, want >= 22", version)
 	}
 }
 

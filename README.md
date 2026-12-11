@@ -273,6 +273,7 @@ Alternatifnya, arahkan `WHATSFUWA_DATA_DIR` ke folder data lama.
 | Chat lama tidak muncul | Ini perilaku default; WhatsFuwa tidak mengunduh arsip chat penuh |
 | Error `Bad MAC` berulang | Pastikan hanya satu instance memakai sesi, simpan log, lalu relink perangkat sebagai langkah terakhir |
 | Sesi terputus setelah update WhatsApp | Coba restart aplikasi dan `whatsfuwa update`; relink jika sesi memang sudah tidak valid |
+| `failed to run upgrade v18->v19: duplicate column name: wasa_root_secret_id` | Bug migrasi parsial HyperMeow; versi 0.3.3+ memperbaikinya otomatis. Pasang versi terbaru, jangan hapus `session.db`, lalu buka ulang aplikasi. |
 | Binary Windows tidak berubah setelah update | Tutup aplikasi, lalu ganti `whatsfuwa.exe` dengan `whatsfuwa.exe.new` |
 
 `Bad MAC` berkaitan dengan kegagalan autentikasi/dekripsi atau state sesi Signal yang tidak sinkron. Penggunaan Go dan HyperMeow tidak menjamin error tersebut tidak akan pernah terjadi. WhatsFuwa mengaktifkan permintaan ulang pesan dari ponsel sebagai salah satu mekanisme pemulihan.

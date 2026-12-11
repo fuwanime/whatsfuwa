@@ -81,6 +81,12 @@ Dokumen ini mencatat gap produk hasil audit commit `609d53f`. Status berlaku unt
 - [x] Fallback inisial tetap dipakai saat foto tidak ada, disembunyikan, atau gagal dimuat.
 - [ ] Verifikasi live perubahan foto pada akun WhatsApp nyata.
 
+## Milestone 1.8 — Perbaikan migrasi HyperMeow
+
+- [x] Reparasi schema v18 yang sudah memiliki kolom v19 tetapi versi DB masih 18; migrasi parsial tidak lagi gagal `duplicate column`.
+- [x] Reparasi mencakup marker v20, v21, dan v22 hanya jika seluruh objek migrasi sudah ada.
+- [x] Regression test membangun state parsial nyata dan memverifikasi upgrade sampai schema v22.
+
 ## Milestone 2 — Medium impact
 
 - [ ] **8. Notifikasi pesan baru** — unread badge, terminal bell, lalu desktop notification opsional.
