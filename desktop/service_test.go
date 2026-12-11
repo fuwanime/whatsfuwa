@@ -9,7 +9,7 @@ import (
 	"time"
 
 	core "github.com/fuwanime/whatsfuwa/internal/app"
-	"go.mau.fi/whatsmeow/types"
+	"github.com/polymorfa/hypermeow/types"
 )
 
 func TestDesktopChatsAndMessagesPreserveWorkflowData(t *testing.T) {

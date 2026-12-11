@@ -9,7 +9,7 @@ import (
 	"syscall"
 
 	"github.com/fuwanime/whatsfuwa/internal/app"
-	waLog "go.mau.fi/whatsmeow/util/log"
+	waLog "github.com/polymorfa/hypermeow/util/log"
 )
 
 func main() {

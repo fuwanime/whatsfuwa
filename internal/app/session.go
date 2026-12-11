@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"go.mau.fi/whatsmeow/store/sqlstore"
-	waLog "go.mau.fi/whatsmeow/util/log"
+	"github.com/polymorfa/hypermeow/store/sqlstore"
+	waLog "github.com/polymorfa/hypermeow/util/log"
 	_ "modernc.org/sqlite"
 )
 

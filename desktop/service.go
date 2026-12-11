@@ -16,10 +16,10 @@ import (
 	"time"
 
 	core "github.com/fuwanime/whatsfuwa/internal/app"
+	"github.com/polymorfa/hypermeow/types"
+	"github.com/polymorfa/hypermeow/types/events"
 	"github.com/skip2/go-qrcode"
 	"github.com/wailsapp/wails/v3/pkg/application"
-	"go.mau.fi/whatsmeow/types"
-	"go.mau.fi/whatsmeow/types/events"
 )
 
 type DesktopStatus struct {

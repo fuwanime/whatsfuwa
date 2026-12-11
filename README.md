@@ -6,7 +6,7 @@
 
 **Chat WhatsApp ringan dalam aplikasi desktop, dengan TUI sebagai fallback.**
 
-WhatsFuwa adalah klien WhatsApp satu akun berbasis Go dan [`whatsmeow`](https://github.com/tulir/whatsmeow). Versi desktop memakai Wails dan WebView bawaan sistem dengan tampilan tiga panel ala WhatsApp Desktop; versi TUI memakai Bubble Tea. Keduanya berbagi sesi, cache, dan backend Go yang sama.
+WhatsFuwa adalah klien WhatsApp satu akun berbasis Go dan [`HyperMeow`](https://github.com/polymorfa/hypermeow). Versi desktop memakai Wails dan WebView bawaan sistem dengan tampilan tiga panel ala WhatsApp Desktop; versi TUI memakai Bubble Tea. Keduanya berbagi sesi, cache, dan backend Go yang sama.
 
 > **Status: MVP untuk pemakaian pribadi.** Desktop menyediakan pairing QR, chat teks, reply, lampiran, riwayat on-demand, read receipt, foto/stiker inline, kirim stiker WebP, tab Status 24 jam, dan outbox offline. Paket `.deb` dan installer Windows `.exe` dapat dibangun dari folder `desktop/`; TUI tetap tersedia untuk pengguna terminal.
 
@@ -274,7 +274,7 @@ Alternatifnya, arahkan `WHATSFUWA_DATA_DIR` ke folder data lama.
 | Sesi terputus setelah update WhatsApp | Coba restart aplikasi dan `whatsfuwa update`; relink jika sesi memang sudah tidak valid |
 | Binary Windows tidak berubah setelah update | Tutup aplikasi, lalu ganti `whatsfuwa.exe` dengan `whatsfuwa.exe.new` |
 
-`Bad MAC` berkaitan dengan kegagalan autentikasi/dekripsi atau state sesi Signal yang tidak sinkron. Penggunaan Go dan `whatsmeow` tidak menjamin error tersebut tidak akan pernah terjadi. WhatsFuwa mengaktifkan permintaan ulang pesan dari ponsel sebagai salah satu mekanisme pemulihan.
+`Bad MAC` berkaitan dengan kegagalan autentikasi/dekripsi atau state sesi Signal yang tidak sinkron. Penggunaan Go dan HyperMeow tidak menjamin error tersebut tidak akan pernah terjadi. WhatsFuwa mengaktifkan permintaan ulang pesan dari ponsel sebagai salah satu mekanisme pemulihan.
 
 ## Menjalankan dari source
 
@@ -312,7 +312,7 @@ go vet ./...
 - TUI memakai Bubble Tea dan SQLite pure-Go tanpa memerlukan C compiler.
 - Desktop memakai Wails v3 dan WebView bawaan sistem; Node.js hanya diperlukan saat membangun frontend, bukan diinstal sebagai runtime terpisah.
 - Tidak ada browser penuh yang dibundel. Windows memakai WebView2; Linux memakai GTK4 + WebKitGTK 6.0.
-- `whatsmeow` dipilih untuk scope satu akun yang lebih sederhana; HyperMeow tidak digunakan pada MVP ini.
+- `HyperMeow` dipakai sebagai backend WhatsApp karena mempertahankan API inti `whatsmeow` sambil menambahkan reliability dan efisiensi state untuk deployment jangka panjang. Versi dependency dipin ke pseudo-version commit `main`, bukan tag yang di-retract.
 
 ## Roadmap
 
@@ -324,4 +324,4 @@ WhatsFuwa bukan produk atau afiliasi WhatsApp. Gunakan untuk komunikasi pribadi 
 
 ## Lisensi
 
-WhatsFuwa tersedia di bawah [MIT License](LICENSE). `whatsmeow` menggunakan lisensi MPL-2.0; dependency lain mengikuti lisensinya masing-masing.
+WhatsFuwa tersedia di bawah [MIT License](LICENSE). HyperMeow menggunakan lisensi MPL-2.0 untuk kode turunan upstream dan MIT untuk tambahan Polymorfa; dependency lain mengikuti lisensinya masing-masing.

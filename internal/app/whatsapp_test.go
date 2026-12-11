@@ -5,7 +5,7 @@ import (
 	"io"
 	"testing"
 
-	"go.mau.fi/whatsmeow"
+	"github.com/polymorfa/hypermeow"
 )
 
 func TestQRChannelTerminalStates(t *testing.T) {

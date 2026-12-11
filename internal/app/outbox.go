@@ -5,9 +5,9 @@ import (
 	"errors"
 	"fmt"
 
-	"go.mau.fi/whatsmeow"
-	"go.mau.fi/whatsmeow/proto/waE2E"
-	"go.mau.fi/whatsmeow/types"
+	"github.com/polymorfa/hypermeow"
+	"github.com/polymorfa/hypermeow/proto/waE2E"
+	"github.com/polymorfa/hypermeow/types"
 )
 
 var ErrOutboxQueued = errors.New("pesan disimpan di outbox")

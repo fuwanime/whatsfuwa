@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"go.mau.fi/whatsmeow/types"
+	"github.com/polymorfa/hypermeow/types"
 )
 
 const (

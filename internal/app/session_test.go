@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"go.mau.fi/whatsmeow/proto/waAdv"
-	"go.mau.fi/whatsmeow/types"
+	"github.com/polymorfa/hypermeow/proto/waAdv"
+	"github.com/polymorfa/hypermeow/types"
 )
 
 func TestOpenSessionSharedByUIs(t *testing.T) {

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"go.mau.fi/whatsmeow/types"
+	"github.com/polymorfa/hypermeow/types"
 )
 
 func TestStatusStorePersistsPrunesAndMarksViewed(t *testing.T) {
