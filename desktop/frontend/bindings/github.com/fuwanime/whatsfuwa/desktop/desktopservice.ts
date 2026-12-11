@@ -3,7 +3,7 @@
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore: Unused imports
-import { Call as $Call, CancellablePromise as $CancellablePromise } from "@wailsio/runtime";
+import { Call as $Call, CancellablePromise as $CancellablePromise, Create as $Create } from "@wailsio/runtime";
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore: Unused imports
@@ -13,12 +13,26 @@ import * as application$0 from "../../../wailsapp/wails/v3/pkg/application/model
 // @ts-ignore: Unused imports
 import * as $models from "./models.js";
 
-export function Chats(): $CancellablePromise<$models.DesktopChat[] | null> {
-    return $Call.ByID(558441096);
+export function Avatar(jid: string): $CancellablePromise<string> {
+    return $Call.ByID(1181432900, jid);
+}
+
+export function Chats(): $CancellablePromise<$models.DesktopChat[]> {
+    return $Call.ByID(558441096).then(($result: any) => {
+        return $$createType1($result);
+    });
 }
 
 export function ChooseAttachment(): $CancellablePromise<string> {
     return $Call.ByID(3056460765);
+}
+
+export function ChooseStatusMedia(): $CancellablePromise<string> {
+    return $Call.ByID(1435594210);
+}
+
+export function ChooseSticker(): $CancellablePromise<string> {
+    return $Call.ByID(532775319);
 }
 
 export function Close(): $CancellablePromise<void> {
@@ -30,15 +44,23 @@ export function DownloadMedia(jid: string, messageID: string): $CancellablePromi
 }
 
 export function GetStatus(): $CancellablePromise<$models.DesktopStatus> {
-    return $Call.ByID(2036427713);
+    return $Call.ByID(2036427713).then(($result: any) => {
+        return $$createType2($result);
+    });
 }
 
 export function MarkRead(jid: string): $CancellablePromise<void> {
     return $Call.ByID(269229620, jid);
 }
 
-export function Messages(jid: string): $CancellablePromise<$models.DesktopMessage[] | null> {
-    return $Call.ByID(2937977909, jid);
+export function MarkStatusViewed(id: string): $CancellablePromise<void> {
+    return $Call.ByID(993241962, id);
+}
+
+export function Messages(jid: string): $CancellablePromise<$models.DesktopMessage[]> {
+    return $Call.ByID(2937977909, jid).then(($result: any) => {
+        return $$createType4($result);
+    });
 }
 
 export function NewChat(phone: string, title: string): $CancellablePromise<string> {
@@ -49,8 +71,10 @@ export function OpenMedia(jid: string, messageID: string): $CancellablePromise<v
     return $Call.ByID(2713679207, jid, messageID);
 }
 
-export function Outbox(): $CancellablePromise<$models.DesktopOutboxItem[] | null> {
-    return $Call.ByID(2291133376);
+export function Outbox(): $CancellablePromise<$models.DesktopOutboxItem[]> {
+    return $Call.ByID(2291133376).then(($result: any) => {
+        return $$createType6($result);
+    });
 }
 
 /**
@@ -62,11 +86,21 @@ export function PairAgain(): $CancellablePromise<void> {
 }
 
 export function PreviewMedia(jid: string, messageID: string): $CancellablePromise<$models.DesktopMediaPreview> {
-    return $Call.ByID(3604566761, jid, messageID);
+    return $Call.ByID(3604566761, jid, messageID).then(($result: any) => {
+        return $$createType7($result);
+    });
+}
+
+export function PreviewStatusMedia(sender: string, id: string): $CancellablePromise<$models.DesktopMediaPreview> {
+    return $Call.ByID(3451437967, sender, id).then(($result: any) => {
+        return $$createType7($result);
+    });
 }
 
 export function Reply(jid: string, messageID: string, text: string): $CancellablePromise<$models.DesktopSendResult> {
-    return $Call.ByID(4114737575, jid, messageID, text);
+    return $Call.ByID(4114737575, jid, messageID, text).then(($result: any) => {
+        return $$createType8($result);
+    });
 }
 
 export function RequestHistory(jid: string): $CancellablePromise<void> {
@@ -74,17 +108,57 @@ export function RequestHistory(jid: string): $CancellablePromise<void> {
 }
 
 export function RetryOutbox(): $CancellablePromise<$models.DesktopRetryResult> {
-    return $Call.ByID(110457652);
+    return $Call.ByID(110457652).then(($result: any) => {
+        return $$createType9($result);
+    });
 }
 
 export function SendAttachment(jid: string, path: string, caption: string): $CancellablePromise<$models.DesktopSendResult> {
-    return $Call.ByID(550161386, jid, path, caption);
+    return $Call.ByID(550161386, jid, path, caption).then(($result: any) => {
+        return $$createType8($result);
+    });
+}
+
+export function SendStatusMedia(path: string, caption: string): $CancellablePromise<void> {
+    return $Call.ByID(3431183191, path, caption);
+}
+
+export function SendStatusText(text: string): $CancellablePromise<void> {
+    return $Call.ByID(1095027706, text);
+}
+
+export function SendSticker(jid: string, path: string): $CancellablePromise<$models.DesktopSendResult> {
+    return $Call.ByID(3693207778, jid, path).then(($result: any) => {
+        return $$createType8($result);
+    });
 }
 
 export function SendText(jid: string, text: string): $CancellablePromise<$models.DesktopSendResult> {
-    return $Call.ByID(3921627576, jid, text);
+    return $Call.ByID(3921627576, jid, text).then(($result: any) => {
+        return $$createType8($result);
+    });
 }
 
 export function Start(wailsApp: application$0.App | null): $CancellablePromise<void> {
     return $Call.ByID(819583071, wailsApp);
 }
+
+export function Statuses(): $CancellablePromise<$models.DesktopStatusPost[]> {
+    return $Call.ByID(3373947319).then(($result: any) => {
+        return $$createType11($result);
+    });
+}
+
+// Private type creation functions
+const $$createType0 = $models.DesktopChat.createFrom;
+const $$createType1 = $Create.Array($$createType0);
+const $$createType2 = $models.DesktopStatus.createFrom;
+const $$createType3 = $models.DesktopMessage.createFrom;
+const $$createType4 = $Create.Array($$createType3);
+const $$createType5 = $models.DesktopOutboxItem.createFrom;
+const $$createType6 = $Create.Array($$createType5);
+const $$createType7 = $models.DesktopMediaPreview.createFrom;
+const $$createType8 = $models.DesktopSendResult.createFrom;
+const $$createType9 = $models.DesktopRetryResult.createFrom;
+const $$createType10 = $models.DesktopStatusPost.createFrom;
+const $$createType11 = $Create.Array($$createType10);

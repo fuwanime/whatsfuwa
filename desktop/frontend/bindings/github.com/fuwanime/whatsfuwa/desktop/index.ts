@@ -6,12 +6,13 @@ export {
     DesktopService
 };
 
-export type {
+export {
     DesktopChat,
     DesktopMediaPreview,
     DesktopMessage,
     DesktopOutboxItem,
     DesktopRetryResult,
     DesktopSendResult,
-    DesktopStatus
+    DesktopStatus,
+    DesktopStatusPost
 } from "./models.js";
