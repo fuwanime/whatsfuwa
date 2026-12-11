@@ -27,6 +27,10 @@ export function ChooseAttachment(): $CancellablePromise<string> {
     return $Call.ByID(3056460765);
 }
 
+export function ChooseGroupPhoto(): $CancellablePromise<string> {
+    return $Call.ByID(1568608253);
+}
+
 export function ChooseStatusMedia(): $CancellablePromise<string> {
     return $Call.ByID(1435594210);
 }
@@ -39,14 +43,72 @@ export function Close(): $CancellablePromise<void> {
     return $Call.ByID(4084862627);
 }
 
+export function Communities(): $CancellablePromise<$models.DesktopCommunity[]> {
+    return $Call.ByID(231281718).then(($result: any) => {
+        return $$createType3($result);
+    });
+}
+
+export function ContactProfile(jid: string): $CancellablePromise<$models.DesktopContactProfile> {
+    return $Call.ByID(2760801996, jid).then(($result: any) => {
+        return $$createType4($result);
+    });
+}
+
+export function ContactQRLink(revoke: boolean): $CancellablePromise<string> {
+    return $Call.ByID(3242828252, revoke);
+}
+
+export function CreateCommunity(name: string, participants: string[]): $CancellablePromise<string> {
+    return $Call.ByID(2996019286, name, participants);
+}
+
+export function CreateCommunityGroup(community: string, name: string, participants: string[]): $CancellablePromise<string> {
+    return $Call.ByID(2536841353, community, name, participants);
+}
+
+export function CreateGroup(name: string, participants: string[]): $CancellablePromise<string> {
+    return $Call.ByID(4196513828, name, participants);
+}
+
 export function DownloadMedia(jid: string, messageID: string): $CancellablePromise<string> {
     return $Call.ByID(1772432631, jid, messageID);
 }
 
 export function GetStatus(): $CancellablePromise<$models.DesktopStatus> {
     return $Call.ByID(2036427713).then(($result: any) => {
-        return $$createType2($result);
+        return $$createType5($result);
     });
+}
+
+export function GroupDetails(jid: string): $CancellablePromise<$models.DesktopGroupInfo> {
+    return $Call.ByID(744764490, jid).then(($result: any) => {
+        return $$createType6($result);
+    });
+}
+
+export function GroupInviteLink(jid: string, reset: boolean): $CancellablePromise<string> {
+    return $Call.ByID(263210969, jid, reset);
+}
+
+export function GroupJoinRequests(jid: string): $CancellablePromise<$models.DesktopJoinRequest[]> {
+    return $Call.ByID(2223213842, jid).then(($result: any) => {
+        return $$createType8($result);
+    });
+}
+
+export function Groups(): $CancellablePromise<$models.DesktopGroup[]> {
+    return $Call.ByID(3550658029).then(($result: any) => {
+        return $$createType10($result);
+    });
+}
+
+export function JoinGroup(link: string): $CancellablePromise<string> {
+    return $Call.ByID(2601438288, link);
+}
+
+export function LeaveGroup(jid: string): $CancellablePromise<void> {
+    return $Call.ByID(2066041667, jid);
 }
 
 export function MarkRead(jid: string): $CancellablePromise<void> {
@@ -59,7 +121,7 @@ export function MarkStatusViewed(id: string): $CancellablePromise<void> {
 
 export function Messages(jid: string): $CancellablePromise<$models.DesktopMessage[]> {
     return $Call.ByID(2937977909, jid).then(($result: any) => {
-        return $$createType4($result);
+        return $$createType12($result);
     });
 }
 
@@ -73,7 +135,7 @@ export function OpenMedia(jid: string, messageID: string): $CancellablePromise<v
 
 export function Outbox(): $CancellablePromise<$models.DesktopOutboxItem[]> {
     return $Call.ByID(2291133376).then(($result: any) => {
-        return $$createType6($result);
+        return $$createType14($result);
     });
 }
 
@@ -87,19 +149,31 @@ export function PairAgain(): $CancellablePromise<void> {
 
 export function PreviewMedia(jid: string, messageID: string): $CancellablePromise<$models.DesktopMediaPreview> {
     return $Call.ByID(3604566761, jid, messageID).then(($result: any) => {
-        return $$createType7($result);
+        return $$createType15($result);
     });
 }
 
 export function PreviewStatusMedia(sender: string, id: string): $CancellablePromise<$models.DesktopMediaPreview> {
     return $Call.ByID(3451437967, sender, id).then(($result: any) => {
-        return $$createType7($result);
+        return $$createType15($result);
+    });
+}
+
+export function PrivacySettings(): $CancellablePromise<$models.DesktopPrivacySettings> {
+    return $Call.ByID(2304476858).then(($result: any) => {
+        return $$createType16($result);
+    });
+}
+
+export function Profile(): $CancellablePromise<$models.DesktopOwnProfile> {
+    return $Call.ByID(3371469422).then(($result: any) => {
+        return $$createType17($result);
     });
 }
 
 export function Reply(jid: string, messageID: string, text: string): $CancellablePromise<$models.DesktopSendResult> {
     return $Call.ByID(4114737575, jid, messageID, text).then(($result: any) => {
-        return $$createType8($result);
+        return $$createType18($result);
     });
 }
 
@@ -107,15 +181,19 @@ export function RequestHistory(jid: string): $CancellablePromise<void> {
     return $Call.ByID(1955256978, jid);
 }
 
+export function ResolveGroupJoinRequest(jid: string, participant: string, action: string): $CancellablePromise<void> {
+    return $Call.ByID(3323169771, jid, participant, action);
+}
+
 export function RetryOutbox(): $CancellablePromise<$models.DesktopRetryResult> {
     return $Call.ByID(110457652).then(($result: any) => {
-        return $$createType9($result);
+        return $$createType19($result);
     });
 }
 
 export function SendAttachment(jid: string, path: string, caption: string): $CancellablePromise<$models.DesktopSendResult> {
     return $Call.ByID(550161386, jid, path, caption).then(($result: any) => {
-        return $$createType8($result);
+        return $$createType18($result);
     });
 }
 
@@ -129,14 +207,26 @@ export function SendStatusText(text: string): $CancellablePromise<void> {
 
 export function SendSticker(jid: string, path: string): $CancellablePromise<$models.DesktopSendResult> {
     return $Call.ByID(3693207778, jid, path).then(($result: any) => {
-        return $$createType8($result);
+        return $$createType18($result);
     });
 }
 
 export function SendText(jid: string, text: string): $CancellablePromise<$models.DesktopSendResult> {
     return $Call.ByID(3921627576, jid, text).then(($result: any) => {
-        return $$createType8($result);
+        return $$createType18($result);
     });
+}
+
+export function SetAbout(text: string): $CancellablePromise<void> {
+    return $Call.ByID(1959905872, text);
+}
+
+export function SetGroupDisappearing(jid: string, seconds: number): $CancellablePromise<void> {
+    return $Call.ByID(3083075493, jid, seconds);
+}
+
+export function SetGroupPhoto(jid: string, path: string): $CancellablePromise<void> {
+    return $Call.ByID(1029937282, jid, path);
 }
 
 export function Start(wailsApp: application$0.App | null): $CancellablePromise<void> {
@@ -145,20 +235,52 @@ export function Start(wailsApp: application$0.App | null): $CancellablePromise<v
 
 export function Statuses(): $CancellablePromise<$models.DesktopStatusPost[]> {
     return $Call.ByID(3373947319).then(($result: any) => {
-        return $$createType11($result);
+        return $$createType21($result);
+    });
+}
+
+export function UpdateGroupDescription(jid: string, description: string): $CancellablePromise<void> {
+    return $Call.ByID(422429227, jid, description);
+}
+
+export function UpdateGroupName(jid: string, name: string): $CancellablePromise<void> {
+    return $Call.ByID(4275179780, jid, name);
+}
+
+export function UpdateGroupParticipant(jid: string, participant: string, action: string): $CancellablePromise<void> {
+    return $Call.ByID(1147779832, jid, participant, action);
+}
+
+export function UpdateGroupSetting(jid: string, setting: string, enabled: boolean): $CancellablePromise<void> {
+    return $Call.ByID(1710059917, jid, setting, enabled);
+}
+
+export function UpdatePrivacySetting(name: string, value: string): $CancellablePromise<$models.DesktopPrivacySettings> {
+    return $Call.ByID(3004884272, name, value).then(($result: any) => {
+        return $$createType16($result);
     });
 }
 
 // Private type creation functions
 const $$createType0 = $models.DesktopChat.createFrom;
 const $$createType1 = $Create.Array($$createType0);
-const $$createType2 = $models.DesktopStatus.createFrom;
-const $$createType3 = $models.DesktopMessage.createFrom;
-const $$createType4 = $Create.Array($$createType3);
-const $$createType5 = $models.DesktopOutboxItem.createFrom;
-const $$createType6 = $Create.Array($$createType5);
-const $$createType7 = $models.DesktopMediaPreview.createFrom;
-const $$createType8 = $models.DesktopSendResult.createFrom;
-const $$createType9 = $models.DesktopRetryResult.createFrom;
-const $$createType10 = $models.DesktopStatusPost.createFrom;
-const $$createType11 = $Create.Array($$createType10);
+const $$createType2 = $models.DesktopCommunity.createFrom;
+const $$createType3 = $Create.Array($$createType2);
+const $$createType4 = $models.DesktopContactProfile.createFrom;
+const $$createType5 = $models.DesktopStatus.createFrom;
+const $$createType6 = $models.DesktopGroupInfo.createFrom;
+const $$createType7 = $models.DesktopJoinRequest.createFrom;
+const $$createType8 = $Create.Array($$createType7);
+const $$createType9 = $models.DesktopGroup.createFrom;
+const $$createType10 = $Create.Array($$createType9);
+const $$createType11 = $models.DesktopMessage.createFrom;
+const $$createType12 = $Create.Array($$createType11);
+const $$createType13 = $models.DesktopOutboxItem.createFrom;
+const $$createType14 = $Create.Array($$createType13);
+const $$createType15 = $models.DesktopMediaPreview.createFrom;
+const $$createType16 = $models.DesktopPrivacySettings.createFrom;
+const $$createType17 = $models.DesktopOwnProfile.createFrom;
+const $$createType18 = $models.DesktopSendResult.createFrom;
+const $$createType19 = $models.DesktopRetryResult.createFrom;
+const $$createType20 = $models.DesktopStatusPost.createFrom;
+const $$createType21 = $Create.Array($$createType20);

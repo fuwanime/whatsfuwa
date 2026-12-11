@@ -87,13 +87,27 @@ Dokumen ini mencatat gap produk hasil audit commit `609d53f`. Status berlaku unt
 - [x] Reparasi mencakup marker v20, v21, dan v22 hanya jika seluruh objek migrasi sudah ada.
 - [x] Regression test membangun state parsial nyata dan memverifikasi upgrade sampai schema v22.
 
+## Milestone 1.9 — Pengaturan, profil, grup, dan komunitas
+
+- [x] Settings hub Material 3 dengan tab Profil, Privasi, Grup, dan Komunitas; navigasi rail desktop dan bottom navigation mobile.
+- [x] Profil akun: avatar, nama/nomor, About (maks. 139 karakter), kode kontak, reset kode, dan salin.
+- [x] Sepuluh kontrol privasi WhatsApp: group add, last seen, status, foto profil, read receipt, online, call add, pesan, mode pertahanan, dan stiker.
+- [x] Profil kontak dari header chat: nama, nomor, username, About, bisnis, dan salin nomor.
+- [x] Daftar grup dengan role, buat grup, dan gabung lewat link undangan.
+- [x] Komunitas: daftar komunitas dan grup anak, buat komunitas, serta buat grup yang terhubung.
+- [x] Group Settings: nama, deskripsi, foto, kunci info, mode pengumuman, persetujuan bergabung, izin menambah anggota, pesan sementara, link undangan + reset, kelola role anggota, setujui/tolak permintaan bergabung, dan keluar grup.
+- [x] Optimasi: avatar lazy melalui `IntersectionObserver`, daftar peserta dibatasi 150 baris dengan tombol muat semua, link undangan di-cache 5 menit, dan request profil/privasi/grup dimuat sekali per sesi tab.
+- [x] Test validasi parsing JID, durasi pesan sementara, aksi grup, dan penolakan profil kontak untuk JID grup.
+- [ ] Verifikasi live aksi admin grup, permintaan bergabung, dan perubahan privasi pada akun WhatsApp nyata.
+- [ ] Pengaturan chat langsung (disappearing messages per chat, block, mute, pin, archive) sebagai slice berikutnya.
+
 ## Milestone 2 — Medium impact
 
 - [ ] **8. Notifikasi pesan baru** — unread badge, terminal bell, lalu desktop notification opsional.
 - [ ] **9. Daftar kontak dan validasi penerima** — `OnWhatsApp` sebelum create dan pencarian kontak.
 - [ ] **10. Pencarian isi pesan** — cari `Messages.Text`, tampilkan konteks, lompat ke hasil.
 - [ ] **11. Draft per chat yang persisten** — simpan berdasarkan JID dan hapus setelah accepted.
-- [ ] **12. Logout dan kontrol privasi lokal** — `logout`, `clear-cache`, mode tanpa cache; pertimbangkan enkripsi at-rest lewat OS keyring tanpa menyamarkan plaintext session DB.
+- [ ] **12. Logout dan kontrol data lokal** — `logout`, `clear-cache`, mode tanpa cache; pertimbangkan enkripsi at-rest lewat OS keyring tanpa menyamarkan plaintext session DB.
 - [ ] **13. Export dan backup** — JSON/Markdown per chat tanpa sesi; backup terenkripsi opsional.
 - [ ] **14. CI dan akun uji** — matrix test/vet/build Linux/Windows/macOS serta smoke test WhatsApp opt-in.
 - [ ] **15. Release dan rollback** — tag, binary per OS, checksum, dan binary cadangan sebelum update.
@@ -104,7 +118,7 @@ Dokumen ini mencatat gap produk hasil audit commit `609d53f`. Status berlaku unt
 
 - [ ] **18. Organisasi chat** — pin, mute, archive, block; mulai lokal lalu sinkronkan.
 - [ ] **19. Aksesibilitas dan personalisasi** — layout sempit/plain mode, label nonwarna, tema, keybinding, bahasa, dan format tanggal.
-- [ ] **20. Permukaan WhatsApp lanjutan** — group admin, poll, lokasi, kartu kontak, presence/typing, multi-akun, avatar, channels, call log, pairing kode nomor, link preview, dan rich formatting. Pilih satu alur per release; jangan membangun semuanya sekaligus.
+- [ ] **20. Permukaan WhatsApp lanjutan** — poll, lokasi, kartu kontak, presence/typing, multi-akun, channels, call log, pairing kode nomor, link preview, dan rich formatting. Pilih satu alur per release; jangan membangun semuanya sekaligus.
 
 ## Urutan eksekusi
 

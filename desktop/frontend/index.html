@@ -31,6 +31,17 @@
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
       <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 2 1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1-2.9 2.9-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2h-4v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1-2.9-2.9.1-.1A1.6 1.6 0 0 0 4.6 15a1.6 1.6 0 0 0-1.5-1H3v-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1 2.9-2.9.1.1A1.6 1.6 0 0 0 9 4.6a1.6 1.6 0 0 0 1-1.5V3h4v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1 2.9 2.9-.1.1a1.6 1.6 0 0 0-.3 1.8 1.6 1.6 0 0 0 1.5 1h.2v4h-.2a1.6 1.6 0 0 0-1.5 1Z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c.6-4.1 2.9-6.2 6.2-6.2s5.6 2.1 6.2 6.2"/><path d="M16 5.4a3 3 0 0 1 0 5.8M17.5 14.5c2.2.5 3.5 2.4 3.8 5.5"/></symbol>
+      <symbol id="i-community" viewBox="0 0 24 24"><path d="M4 21V9.5L12 3l8 6.5V21"/><path d="M8 21v-5h8v5M7 11h.01M12 11h.01M17 11h.01"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/><path d="m14 7 3 3"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1.1"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="m16 8 4 4-4 4M20 12H9"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+      <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4a2 2 0 0 0 2 2h2l8 4V4L8 8H6a2 2 0 0 0-2 2Z"/><path d="M8 16v4M19 9a4 4 0 0 1 0 6"/></symbol>
     </defs>
   </svg>
 
@@ -53,6 +64,10 @@
         <button class="rail-action" id="outbox-button" type="button" aria-label="Buka outbox offline">
           <span class="rail-indicator"><svg class="icon"><use href="#i-sync"></use></svg></span>
           <span class="rail-label">Outbox</span>
+        </button>
+        <button class="rail-action" id="settings-destination" type="button" aria-label="Buka pengaturan">
+          <span class="rail-indicator"><svg class="icon"><use href="#i-settings"></use></svg></span>
+          <span class="rail-label">Atur</span>
         </button>
       </div>
       <div class="rail-foot">
@@ -93,6 +108,7 @@
           <h2 id="conversation-title"></h2>
           <p id="conversation-subtitle"></p>
         </div>
+        <button class="icon-button" id="group-info-button" type="button" aria-label="Info dan pengaturan grup" title="Info grup" hidden><svg class="icon"><use href="#i-info"></use></svg></button>
         <button class="tonal-button" id="history-button" type="button" title="Minta 50 pesan sebelum pesan tertua">
           <svg class="icon"><use href="#i-history"></use></svg><span>Riwayat</span>
         </button>
@@ -161,6 +177,69 @@
           <div class="status-empty-art"><svg class="icon"><use href="#i-status"></use></svg></div>
           <h3>Belum ada status baru</h3>
           <p>Status dari kontak akan muncul di sini saat diterima. Kamu juga bisa membagikan foto, video, atau teks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-page" id="settings-page" aria-labelledby="settings-heading" hidden>
+      <header class="settings-page-header">
+        <div>
+          <p class="eyebrow">AKUN & KOMUNITAS</p>
+          <h1 id="settings-heading">Pengaturan</h1>
+        </div>
+        <button class="icon-button" id="settings-refresh" type="button" aria-label="Muat ulang pengaturan" title="Muat ulang"><svg class="icon"><use href="#i-sync"></use></svg></button>
+      </header>
+      <div class="settings-layout">
+        <nav class="settings-tabs" id="settings-tabs" role="tablist" aria-label="Bagian pengaturan">
+          <button class="settings-tab active" type="button" data-settings-tab="profile" role="tab" aria-selected="true"><svg class="icon"><use href="#i-users"></use></svg><span>Profil</span></button>
+          <button class="settings-tab" type="button" data-settings-tab="privacy" role="tab" aria-selected="false"><svg class="icon"><use href="#i-lock"></use></svg><span>Privasi</span></button>
+          <button class="settings-tab" type="button" data-settings-tab="groups" role="tab" aria-selected="false"><svg class="icon"><use href="#i-users"></use></svg><span>Grup</span></button>
+          <button class="settings-tab" type="button" data-settings-tab="communities" role="tab" aria-selected="false"><svg class="icon"><use href="#i-community"></use></svg><span>Komunitas</span></button>
+        </nav>
+        <div class="settings-panels">
+          <section class="settings-panel active" id="settings-panel-profile" role="tabpanel">
+            <article class="profile-hero">
+              <div class="avatar profile-avatar" id="profile-avatar" aria-hidden="true">?</div>
+              <div class="profile-copy">
+                <p class="eyebrow">PROFIL WHATSAPP</p>
+                <h2 id="profile-name">Belum terhubung</h2>
+                <p id="profile-phone">—</p>
+                <span class="profile-platform" id="profile-platform" hidden></span>
+              </div>
+              <button class="outlined-button" id="profile-qr-load" type="button"><svg class="icon"><use href="#i-link"></use></svg>Kode kontak</button>
+            </article>
+            <article class="settings-card">
+              <div class="settings-card-heading"><div><h3>About</h3><p>Status teks yang tampil di profil WhatsApp.</p></div><button class="icon-button" id="profile-about-edit" type="button" aria-label="Ubah about"><svg class="icon"><use href="#i-edit"></use></svg></button></div>
+              <p class="profile-about" id="profile-about">Belum ada about.</p>
+              <form class="profile-about-form" id="profile-about-form" hidden>
+                <label class="field"><span>About <small>maks. 139 karakter</small></span><input id="profile-about-input" type="text" maxlength="139" autocomplete="off"></label>
+                <div class="inline-actions"><button class="text-button" id="profile-about-cancel" type="button">Batal</button><button class="filled-button" type="submit">Simpan</button></div>
+              </form>
+            </article>
+            <article class="settings-card">
+              <div class="settings-card-heading"><div><h3>Kode kontak</h3><p>Bagikan kode ini agar orang bisa membuka profil WhatsApp kamu.</p></div></div>
+              <div class="copy-field"><code id="profile-qr-code">Muat kode untuk melihat</code><button class="icon-button" id="profile-qr-copy" type="button" aria-label="Salin kode kontak" title="Salin"><svg class="icon"><use href="#i-copy"></use></svg></button><button class="text-button" id="profile-qr-reset" type="button">Reset</button></div>
+            </article>
+            <article class="settings-card compact-card"><div><h3>Outbox offline</h3><p>Pesan teks yang belum terkirim karena koneksi terputus.</p></div><button class="tonal-button" id="settings-outbox" type="button"><svg class="icon"><use href="#i-sync"></use></svg>Buka</button></article>
+          </section>
+
+          <section class="settings-panel" id="settings-panel-privacy" role="tabpanel" hidden>
+            <div class="settings-panel-heading"><div><h2>Privasi</h2><p>Atur siapa yang bisa melihat informasi dan menghubungi kamu.</p></div><button class="tonal-button" id="privacy-refresh" type="button"><svg class="icon"><use href="#i-sync"></use></svg>Muat ulang</button></div>
+            <div class="privacy-list" id="privacy-list"></div>
+            <p class="settings-note"><svg class="icon"><use href="#i-info"></use></svg>Perubahan langsung dikirim ke WhatsApp. Beberapa opsi dapat dibatasi oleh akun atau kebijakan WhatsApp.</p>
+          </section>
+
+          <section class="settings-panel" id="settings-panel-groups" role="tabpanel" hidden>
+            <div class="settings-panel-heading"><div><h2>Grup</h2><p>Kelola grup yang kamu ikuti, anggota, dan pengaturannya.</p></div><div class="inline-actions"><button class="text-button" id="join-group-open" type="button"><svg class="icon"><use href="#i-link"></use></svg>Gabung</button><button class="filled-button" id="create-group-open" type="button"><svg class="icon"><use href="#i-plus"></use></svg>Grup baru</button></div></div>
+            <div class="management-list" id="groups-list"></div>
+            <div class="management-empty" id="groups-empty" hidden><div class="settings-empty-icon"><svg class="icon"><use href="#i-users"></use></svg></div><h3>Belum ada grup</h3><p>Grup yang kamu ikuti akan muncul di sini.</p></div>
+          </section>
+
+          <section class="settings-panel" id="settings-panel-communities" role="tabpanel" hidden>
+            <div class="settings-panel-heading"><div><h2>Komunitas</h2><p>Komunitas dan grup yang terhubung di dalamnya.</p></div><button class="filled-button" id="create-community-open" type="button"><svg class="icon"><use href="#i-plus"></use></svg>Komunitas baru</button></div>
+            <div class="management-list communities-list" id="communities-list"></div>
+            <div class="management-empty" id="communities-empty" hidden><div class="settings-empty-icon"><svg class="icon"><use href="#i-community"></use></svg></div><h3>Belum ada komunitas</h3><p>Buat komunitas, lalu tambahkan grup di dalamnya.</p></div>
+          </section>
         </div>
       </div>
     </section>
@@ -262,6 +341,98 @@
       <span id="status-position">0 / 0</span>
       <button class="filled-button" id="status-next" type="button">Berikutnya<svg class="icon status-next-icon"><use href="#i-back"></use></svg></button>
     </footer>
+  </dialog>
+
+  <dialog id="contact-dialog" class="app-dialog contact-dialog">
+    <header class="dialog-header">
+      <div class="avatar contact-avatar" id="contact-avatar" aria-hidden="true">?</div>
+      <div class="dialog-title"><h2 id="contact-name">Kontak</h2><p id="contact-phone">—</p></div>
+      <button class="icon-button" type="button" data-close="contact-dialog" aria-label="Tutup"><svg class="icon"><use href="#i-close"></use></svg></button>
+    </header>
+    <div class="contact-body">
+      <div class="contact-chips" id="contact-chips"></div>
+      <article class="settings-card"><h3>About</h3><p class="contact-about" id="contact-about">Belum ada about.</p></article>
+      <div class="inline-actions"><button class="outlined-button" id="contact-phone-copy" type="button"><svg class="icon"><use href="#i-copy"></use></svg>Salin nomor</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="group-settings-dialog" class="app-dialog group-settings-dialog">
+    <header class="dialog-header">
+      <div class="avatar group-settings-avatar" id="group-settings-avatar" aria-hidden="true">?</div>
+      <div class="dialog-title"><h2 id="group-settings-name">Grup</h2><p id="group-settings-topic">Memuat informasi grup…</p></div>
+      <button class="icon-button" type="button" data-close="group-settings-dialog" aria-label="Tutup"><svg class="icon"><use href="#i-close"></use></svg></button>
+    </header>
+    <div class="group-settings-scroll">
+      <div class="group-badges" id="group-settings-badges"></div>
+      <article class="settings-card group-photo-card">
+        <div><h3>Foto grup</h3><p id="group-photo-copy">Foto hanya dapat diubah oleh admin.</p></div>
+        <button class="tonal-button" id="group-photo-change" type="button"><svg class="icon"><use href="#i-image"></use></svg>Ubah foto</button>
+      </article>
+      <form class="settings-card" id="group-info-form">
+        <div class="settings-card-heading"><div><h3>Info grup</h3><p>Nama dan deskripsi yang dilihat semua anggota.</p></div></div>
+        <label class="field"><span>Nama grup</span><input id="group-name-input" type="text" maxlength="25" autocomplete="off"></label>
+        <label class="field"><span>Deskripsi</span><textarea id="group-topic-input" rows="3" maxlength="1024"></textarea></label>
+        <div class="inline-actions"><button class="filled-button" id="group-info-save" type="submit">Simpan info</button></div>
+      </form>
+      <article class="settings-card">
+        <div class="settings-card-heading"><div><h3>Pengaturan admin</h3><p>Kontrol siapa yang boleh mengubah info dan mengirim pesan.</p></div></div>
+        <div class="toggle-list">
+          <label class="toggle-row"><span><strong>Kunci info grup</strong><small>Hanya admin yang dapat mengubah info.</small></span><input id="group-setting-locked" type="checkbox"><i></i></label>
+          <label class="toggle-row"><span><strong>Mode pengumuman</strong><small>Hanya admin yang dapat mengirim pesan.</small></span><input id="group-setting-announce" type="checkbox"><i></i></label>
+          <label class="toggle-row"><span><strong>Setujui anggota baru</strong><small>Permintaan bergabung harus disetujui admin.</small></span><input id="group-setting-approval" type="checkbox"><i></i></label>
+          <label class="toggle-row"><span><strong>Semua anggota dapat menambah</strong><small>Matikan agar hanya admin yang bisa menambah peserta.</small></span><input id="group-setting-member-add" type="checkbox"><i></i></label>
+        </div>
+        <label class="field group-ephemeral-field"><span>Pesan sementara <small>hapus otomatis setelah durasi ini</small></span><select id="group-setting-ephemeral"><option value="0">Nonaktif</option><option value="86400">24 jam</option><option value="604800">7 hari</option><option value="7776000">90 hari</option></select></label>
+      </article>
+      <article class="settings-card" id="group-requests-card" hidden>
+        <div class="settings-card-heading"><div><h3>Permintaan bergabung <span class="count-pill" id="group-request-count">0</span></h3><p>Setujui atau tolak orang yang ingin masuk.</p></div></div>
+        <div class="participant-list" id="group-join-requests"></div>
+      </article>
+      <article class="settings-card">
+        <div class="settings-card-heading"><div><h3>Link undangan</h3><p>Bagikan link agar orang bisa bergabung ke grup.</p></div></div>
+        <div class="copy-field"><code id="group-invite-code">Muat link untuk melihat</code><button class="icon-button" id="group-invite-copy" type="button" aria-label="Salin link undangan" title="Salin"><svg class="icon"><use href="#i-copy"></use></svg></button><button class="text-button" id="group-invite-reset" type="button">Reset</button></div>
+      </article>
+      <article class="settings-card">
+        <div class="settings-card-heading"><div><h3>Anggota <span class="count-pill" id="group-participant-count">0</span></h3><p>Peran admin dan pemilik grup.</p></div></div>
+        <div class="participant-list" id="group-participants"></div>
+        <form class="participant-add" id="group-participant-add">
+          <label class="field"><span>Tambah anggota <small>nomor dengan kode negara</small></span><input id="group-participant-input" type="tel" placeholder="628123456789" autocomplete="off"></label>
+          <button class="tonal-button" type="submit"><svg class="icon"><use href="#i-plus"></use></svg>Tambah</button>
+        </form>
+      </article>
+      <article class="settings-card community-link-card" id="group-community-card" hidden>
+        <div><h3>Komunitas</h3><p id="group-community-copy">Grup ini terhubung ke komunitas.</p></div>
+        <button class="outlined-button" id="group-community-open" type="button"><svg class="icon"><use href="#i-community"></use></svg>Lihat</button>
+      </article>
+      <div class="danger-zone"><div><h3>Keluar dari grup</h3><p>Tindakan ini tidak dapat dibatalkan.</p></div><button class="danger-button" id="group-leave" type="button"><svg class="icon"><use href="#i-logout"></use></svg>Keluar</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="create-group-dialog" class="app-dialog">
+    <form id="create-group-form">
+      <header class="dialog-header">
+        <div class="dialog-icon" id="create-group-icon"><svg class="icon"><use href="#i-users"></use></svg></div>
+        <div class="dialog-title"><h2 id="create-group-title">Grup baru</h2><p id="create-group-description">Buat ruang obrolan dengan beberapa anggota.</p></div>
+        <button class="icon-button" type="button" data-close="create-group-dialog" aria-label="Tutup"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </header>
+      <label class="field"><span>Nama <small>maks. 25 karakter</small></span><input id="create-group-name" type="text" maxlength="25" required autocomplete="off"></label>
+      <label class="field"><span>Anggota <small>satu nomor per baris, opsional</small></span><textarea id="create-group-participants" rows="4" maxlength="2000" placeholder="628123456789&#10;628987654321"></textarea></label>
+      <label class="field" id="create-group-parent-field" hidden><span>Komunitas <small>opsional</small></span><select id="create-group-parent"></select></label>
+      <p class="field-help" id="create-group-help">Grup akan muncul di daftar chat setelah dibuat.</p>
+      <div class="dialog-actions"><button class="text-button" type="button" data-close="create-group-dialog">Batal</button><button class="filled-button" id="create-group-submit" type="submit">Buat</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="join-group-dialog" class="app-dialog">
+    <form id="join-group-form">
+      <header class="dialog-header">
+        <div class="dialog-icon"><svg class="icon"><use href="#i-link"></use></svg></div>
+        <div class="dialog-title"><h2>Gabung grup</h2><p>Masukkan link undangan WhatsApp.</p></div>
+        <button class="icon-button" type="button" data-close="join-group-dialog" aria-label="Tutup"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </header>
+      <label class="field"><span>Link undangan</span><input id="join-group-link" type="url" placeholder="https://chat.whatsapp.com/..." required autocomplete="off"></label>
+      <div class="dialog-actions"><button class="text-button" type="button" data-close="join-group-dialog">Batal</button><button class="filled-button" type="submit">Gabung</button></div>
+    </form>
   </dialog>
 
   <dialog id="media-dialog" class="media-dialog">

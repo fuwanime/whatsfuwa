@@ -6,7 +6,7 @@
 name: "whatsfuwa"
 arch: ${GOARCH}
 platform: "linux"
-version: "0.3.3"
+version: "0.4.0"
 section: "default"
 priority: "extra"
 maintainer: "Fuwa"

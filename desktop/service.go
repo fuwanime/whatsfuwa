@@ -258,6 +258,22 @@ func (s *DesktopService) handleEvent(event interface{}) {
 		if app != nil {
 			app.Event.Emit("avatars:changed", jid)
 		}
+	case *events.GroupInfo:
+		if evt.Name != nil && evt.Name.Name != "" {
+			if store, err := s.currentStore(); err == nil {
+				_ = store.SetTitle(evt.JID.String(), evt.Name.Name)
+			}
+		}
+		s.emitChatsChanged()
+		s.emitGroupsChanged()
+	case *events.JoinedGroup:
+		if evt.GroupName.Name != "" {
+			if store, err := s.currentStore(); err == nil {
+				_ = store.AddChat(evt.JID.String(), evt.GroupName.Name)
+			}
+		}
+		s.emitChatsChanged()
+		s.emitGroupsChanged()
 	}
 }
 
@@ -267,6 +283,15 @@ func (s *DesktopService) emitStatusesChanged() {
 	s.mu.RUnlock()
 	if app != nil {
 		app.Event.Emit("statuses:changed")
+	}
+}
+
+func (s *DesktopService) emitGroupsChanged() {
+	s.mu.RLock()
+	app := s.app
+	s.mu.RUnlock()
+	if app != nil {
+		app.Event.Emit("groups:changed")
 	}
 }
 

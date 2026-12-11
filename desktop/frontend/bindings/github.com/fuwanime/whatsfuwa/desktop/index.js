@@ -9,9 +9,17 @@ export {
 
 export {
     DesktopChat,
+    DesktopCommunity,
+    DesktopContactProfile,
+    DesktopGroup,
+    DesktopGroupInfo,
+    DesktopGroupParticipant,
+    DesktopJoinRequest,
     DesktopMediaPreview,
     DesktopMessage,
     DesktopOutboxItem,
+    DesktopOwnProfile,
+    DesktopPrivacySettings,
     DesktopRetryResult,
     DesktopSendResult,
     DesktopStatus,

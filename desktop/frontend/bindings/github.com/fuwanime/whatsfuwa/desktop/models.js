@@ -62,6 +62,553 @@ export class DesktopChat {
     }
 }
 
+export class DesktopCommunity {
+    /**
+     * Creates a new DesktopCommunity instance.
+     * @param {Partial<DesktopCommunity>} [$$source = {}] - The source object to create the DesktopCommunity.
+     */
+    constructor($$source = {}) {
+        if (!("jid" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["jid"] = "";
+        }
+        if (!("name" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["name"] = "";
+        }
+        if (!("topic" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["topic"] = "";
+        }
+        if (!("parentJid" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["parentJid"] = "";
+        }
+        if (!("participantCount" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["participantCount"] = 0;
+        }
+        if (!("isCommunity" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isCommunity"] = false;
+        }
+        if (!("isCommunityAnnounce" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isCommunityAnnounce"] = false;
+        }
+        if (!("isAdmin" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isAdmin"] = false;
+        }
+        if (!("isSuperAdmin" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isSuperAdmin"] = false;
+        }
+        if (!("isLocked" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isLocked"] = false;
+        }
+        if (!("isAnnounce" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isAnnounce"] = false;
+        }
+        if (!("joinApproval" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["joinApproval"] = false;
+        }
+        if (!("memberAddMode" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["memberAddMode"] = "";
+        }
+        if (!("ephemeralSeconds" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["ephemeralSeconds"] = 0;
+        }
+        if (!("groups" in $$source)) {
+            /**
+             * @member
+             * @type {DesktopGroup[]}
+             */
+            this["groups"] = [];
+        }
+        if (/** @type {any} */(false)) {
+            /**
+             * @member
+             * @type {string | undefined}
+             */
+            this["warning"] = undefined;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new DesktopCommunity instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {DesktopCommunity}
+     */
+    static createFrom($$source = {}) {
+        const $$createField14_0 = $$createType1;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("groups" in $$parsedSource) {
+            $$parsedSource["groups"] = $$createField14_0($$parsedSource["groups"]);
+        }
+        return new DesktopCommunity(/** @type {Partial<DesktopCommunity>} */($$parsedSource));
+    }
+}
+
+export class DesktopContactProfile {
+    /**
+     * Creates a new DesktopContactProfile instance.
+     * @param {Partial<DesktopContactProfile>} [$$source = {}] - The source object to create the DesktopContactProfile.
+     */
+    constructor($$source = {}) {
+        if (!("jid" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["jid"] = "";
+        }
+        if (!("phone" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["phone"] = "";
+        }
+        if (!("name" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["name"] = "";
+        }
+        if (!("pushName" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["pushName"] = "";
+        }
+        if (!("username" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["username"] = "";
+        }
+        if (!("about" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["about"] = "";
+        }
+        if (!("business" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["business"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new DesktopContactProfile instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {DesktopContactProfile}
+     */
+    static createFrom($$source = {}) {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new DesktopContactProfile(/** @type {Partial<DesktopContactProfile>} */($$parsedSource));
+    }
+}
+
+export class DesktopGroup {
+    /**
+     * Creates a new DesktopGroup instance.
+     * @param {Partial<DesktopGroup>} [$$source = {}] - The source object to create the DesktopGroup.
+     */
+    constructor($$source = {}) {
+        if (!("jid" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["jid"] = "";
+        }
+        if (!("name" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["name"] = "";
+        }
+        if (!("topic" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["topic"] = "";
+        }
+        if (!("parentJid" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["parentJid"] = "";
+        }
+        if (!("participantCount" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["participantCount"] = 0;
+        }
+        if (!("isCommunity" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isCommunity"] = false;
+        }
+        if (!("isCommunityAnnounce" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isCommunityAnnounce"] = false;
+        }
+        if (!("isAdmin" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isAdmin"] = false;
+        }
+        if (!("isSuperAdmin" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isSuperAdmin"] = false;
+        }
+        if (!("isLocked" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isLocked"] = false;
+        }
+        if (!("isAnnounce" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isAnnounce"] = false;
+        }
+        if (!("joinApproval" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["joinApproval"] = false;
+        }
+        if (!("memberAddMode" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["memberAddMode"] = "";
+        }
+        if (!("ephemeralSeconds" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["ephemeralSeconds"] = 0;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new DesktopGroup instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {DesktopGroup}
+     */
+    static createFrom($$source = {}) {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new DesktopGroup(/** @type {Partial<DesktopGroup>} */($$parsedSource));
+    }
+}
+
+export class DesktopGroupInfo {
+    /**
+     * Creates a new DesktopGroupInfo instance.
+     * @param {Partial<DesktopGroupInfo>} [$$source = {}] - The source object to create the DesktopGroupInfo.
+     */
+    constructor($$source = {}) {
+        if (!("jid" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["jid"] = "";
+        }
+        if (!("name" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["name"] = "";
+        }
+        if (!("topic" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["topic"] = "";
+        }
+        if (!("parentJid" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["parentJid"] = "";
+        }
+        if (!("participantCount" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["participantCount"] = 0;
+        }
+        if (!("isCommunity" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isCommunity"] = false;
+        }
+        if (!("isCommunityAnnounce" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isCommunityAnnounce"] = false;
+        }
+        if (!("isAdmin" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isAdmin"] = false;
+        }
+        if (!("isSuperAdmin" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isSuperAdmin"] = false;
+        }
+        if (!("isLocked" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isLocked"] = false;
+        }
+        if (!("isAnnounce" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["isAnnounce"] = false;
+        }
+        if (!("joinApproval" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["joinApproval"] = false;
+        }
+        if (!("memberAddMode" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["memberAddMode"] = "";
+        }
+        if (!("ephemeralSeconds" in $$source)) {
+            /**
+             * @member
+             * @type {number}
+             */
+            this["ephemeralSeconds"] = 0;
+        }
+        if (!("participants" in $$source)) {
+            /**
+             * @member
+             * @type {DesktopGroupParticipant[]}
+             */
+            this["participants"] = [];
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new DesktopGroupInfo instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {DesktopGroupInfo}
+     */
+    static createFrom($$source = {}) {
+        const $$createField14_0 = $$createType3;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("participants" in $$parsedSource) {
+            $$parsedSource["participants"] = $$createField14_0($$parsedSource["participants"]);
+        }
+        return new DesktopGroupInfo(/** @type {Partial<DesktopGroupInfo>} */($$parsedSource));
+    }
+}
+
+export class DesktopGroupParticipant {
+    /**
+     * Creates a new DesktopGroupParticipant instance.
+     * @param {Partial<DesktopGroupParticipant>} [$$source = {}] - The source object to create the DesktopGroupParticipant.
+     */
+    constructor($$source = {}) {
+        if (!("jid" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["jid"] = "";
+        }
+        if (!("phoneNumber" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["phoneNumber"] = "";
+        }
+        if (!("username" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["username"] = "";
+        }
+        if (!("displayName" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["displayName"] = "";
+        }
+        if (!("role" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["role"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new DesktopGroupParticipant instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {DesktopGroupParticipant}
+     */
+    static createFrom($$source = {}) {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new DesktopGroupParticipant(/** @type {Partial<DesktopGroupParticipant>} */($$parsedSource));
+    }
+}
+
+export class DesktopJoinRequest {
+    /**
+     * Creates a new DesktopJoinRequest instance.
+     * @param {Partial<DesktopJoinRequest>} [$$source = {}] - The source object to create the DesktopJoinRequest.
+     */
+    constructor($$source = {}) {
+        if (!("jid" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["jid"] = "";
+        }
+        if (!("requestedAt" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["requestedAt"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new DesktopJoinRequest instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {DesktopJoinRequest}
+     */
+    static createFrom($$source = {}) {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new DesktopJoinRequest(/** @type {Partial<DesktopJoinRequest>} */($$parsedSource));
+    }
+}
+
 export class DesktopMediaPreview {
     /**
      * Creates a new DesktopMediaPreview instance.
@@ -246,7 +793,7 @@ export class DesktopMessage {
      * @returns {DesktopMessage}
      */
     static createFrom($$source = {}) {
-        const $$createField13_0 = $$createType0;
+        const $$createField13_0 = $$createType4;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("reactions" in $$parsedSource) {
             $$parsedSource["reactions"] = $$createField13_0($$parsedSource["reactions"]);
@@ -315,6 +862,167 @@ export class DesktopOutboxItem {
     static createFrom($$source = {}) {
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         return new DesktopOutboxItem(/** @type {Partial<DesktopOutboxItem>} */($$parsedSource));
+    }
+}
+
+export class DesktopOwnProfile {
+    /**
+     * Creates a new DesktopOwnProfile instance.
+     * @param {Partial<DesktopOwnProfile>} [$$source = {}] - The source object to create the DesktopOwnProfile.
+     */
+    constructor($$source = {}) {
+        if (!("jid" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["jid"] = "";
+        }
+        if (!("phone" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["phone"] = "";
+        }
+        if (!("pushName" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["pushName"] = "";
+        }
+        if (!("about" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["about"] = "";
+        }
+        if (!("platform" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["platform"] = "";
+        }
+        if (!("businessName" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["businessName"] = "";
+        }
+        if (!("paired" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["paired"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new DesktopOwnProfile instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {DesktopOwnProfile}
+     */
+    static createFrom($$source = {}) {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new DesktopOwnProfile(/** @type {Partial<DesktopOwnProfile>} */($$parsedSource));
+    }
+}
+
+export class DesktopPrivacySettings {
+    /**
+     * Creates a new DesktopPrivacySettings instance.
+     * @param {Partial<DesktopPrivacySettings>} [$$source = {}] - The source object to create the DesktopPrivacySettings.
+     */
+    constructor($$source = {}) {
+        if (!("groupAdd" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["groupAdd"] = "";
+        }
+        if (!("lastSeen" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["lastSeen"] = "";
+        }
+        if (!("status" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["status"] = "";
+        }
+        if (!("profile" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["profile"] = "";
+        }
+        if (!("readReceipts" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["readReceipts"] = "";
+        }
+        if (!("online" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["online"] = "";
+        }
+        if (!("callAdd" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["callAdd"] = "";
+        }
+        if (!("messages" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["messages"] = "";
+        }
+        if (!("defense" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["defense"] = "";
+        }
+        if (!("stickers" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["stickers"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new DesktopPrivacySettings instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {DesktopPrivacySettings}
+     */
+    static createFrom($$source = {}) {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new DesktopPrivacySettings(/** @type {Partial<DesktopPrivacySettings>} */($$parsedSource));
     }
 }
 
@@ -536,4 +1244,8 @@ export class DesktopStatusPost {
 }
 
 // Private type creation functions
-const $$createType0 = $Create.Map($Create.Any, $Create.Any);
+const $$createType0 = DesktopGroup.createFrom;
+const $$createType1 = $Create.Array($$createType0);
+const $$createType2 = DesktopGroupParticipant.createFrom;
+const $$createType3 = $Create.Array($$createType2);
+const $$createType4 = $Create.Map($Create.Any, $Create.Any);
